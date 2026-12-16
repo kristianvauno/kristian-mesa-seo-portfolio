@@ -1,584 +1,317 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kristian Mesa | Booked jobs from the Map Pack</title>
-    <meta name="description" content="Kristian Mesa helps local service businesses in the US and Canada get calls and booked jobs from the Map Pack, using a City Lead Build. No price on this page.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="styles.css?v=14">
-    <script>if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090910">
+  <title>Kristian Mesa | Local SEO Specialist &amp; Web Developer</title>
+  <meta name="description" content="Local SEO and websites for service businesses in the US and Canada. Explore Kristian Mesa’s Search Console results, website projects and services.">
+  <meta property="og:title" content="Kristian Mesa · Local SEO &amp; Web Development">
+  <meta property="og:description" content="Helping local businesses get found and booked. See my work with paving companies, gyms and more.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://kristian-mesa-seo-portfolio-04-sooty.vercel.app/assets/portfolio.jpg">
+  <meta property="og:image:alt" content="Kristian Mesa, local SEO specialist and web developer">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Kristian Mesa",
+      "jobTitle": "Local SEO Specialist and Web Developer",
+      "sameAs": ["https://www.onlinejobs.ph/jobseekers/info/3367873"],
+      "knowsAbout": ["Local SEO", "Google Business Profile", "Web Development", "Google Ads"]
+    }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="assets/monogram.svg">
+  <link rel="preload" href="assets/fonts/syne.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=mesa-1">
+  <script src="app.js?v=mesa-1" defer></script>
 </head>
-<body>
-    <canvas id="bg-motion" aria-hidden="true"></canvas>
-    <div class="glow glow-a" aria-hidden="true"></div>
-    <div class="glow glow-b" aria-hidden="true"></div>
-    <div class="glow glow-c" aria-hidden="true"></div>
-
-    <header class="nav" id="nav">
-        <a class="logo" href="#top">KRISTIAN</a>
-        <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
-            <span></span><span></span>
-        </button>
-        <nav class="nav-links" id="nav-links">
-            <a href="#language">Their words</a>
-            <a href="#work">Proof</a>
-            <a href="#samples">Samples</a>
-            <a href="#offer">Offer</a>
-            <a href="#faq">FAQ</a>
-            <a href="assets/Kristian-Mesa-CV.pdf" download>CV</a>
-            <a class="nav-cta" href="#contact"><span class="btn-label"><span>Get a city lead plan</span><span>Get a city lead plan</span></span></a>
-        </nav>
-    </header>
-
-    <main id="top">
-        <section class="hero">
-            <div class="hero-copy">
-                <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> For local service owners in the US and Canada</p>
-                <h1><span class="word">Get</span> <span class="word">booked</span> <span class="word">jobs</span> <span class="word">from</span> <span class="word">the</span> <span class="word mark">Map Pack.</span></h1>
-                <p class="lede">I get paving, concrete, garage, gym, and other local businesses the calls from Google, using a City Lead Build. The listing, the citations, and a service page for that city. Less guessing. No price on this page.</p>
-                <p class="intrigue">If the Google listing is already up and the phone is quiet, the three businesses in the Map Pack are taking the work.</p>
-                <div class="hero-actions">
-                    <a class="btn btn-light" href="#contact"><span class="btn-label"><span>Get a city lead plan</span><span>Get a city lead plan</span></span></a>
-                    <a class="btn btn-ghost" href="#work"><span class="btn-label"><span>See the proof</span><span>See the proof</span></span></a>
-                    <a class="btn btn-ghost" href="assets/Kristian-Mesa-CV.pdf" download><span class="btn-label"><span>Download CV</span><span>Download CV</span></span></a>
-                </div>
-                <p class="hero-note">10+ clients in the US and Canada. I do not put a rate here.</p>
-            </div>
-            <figure class="hero-portrait">
-                <div class="hero-frame">
-                    <img src="assets/profile_photo.jpg" alt="Kristian Mesa, Local SEO specialist">
-                    <figcaption>Kristian Mesa</figcaption>
-                </div>
-            </figure>
-        </section>
-
-        <div class="marquee" aria-hidden="true">
-            <div class="marquee-track">
-                <div class="marquee-group">
-                    <span>Leads</span><span>Booked jobs</span><span>Revenue</span><span>Phone calls</span><span>Google Ads</span><span>Websites</span><span>Google Business Profile</span>
-                    <span>Leads</span><span>Booked jobs</span><span>Revenue</span><span>Phone calls</span><span>Google Ads</span><span>Websites</span><span>Google Business Profile</span>
-                </div>
-                <div class="marquee-group">
-                    <span>Leads</span><span>Booked jobs</span><span>Revenue</span><span>Phone calls</span><span>Google Ads</span><span>Websites</span><span>Google Business Profile</span>
-                    <span>Leads</span><span>Booked jobs</span><span>Revenue</span><span>Phone calls</span><span>Google Ads</span><span>Websites</span><span>Google Business Profile</span>
-                </div>
-            </div>
-        </div>
-
-        <section class="section" id="language">
-            <div class="section-intro">
-                <p class="kicker">In their words</p>
-                <h2><span>What owners</span><span>Actually Say</span></h2>
-                <p>These are public posts, copied short, not rewritten. They are not quotes from my clients. I use this wording so the page sounds like the owner, not like an agency.</p>
-            </div>
-            <div class="lang-grid">
-                <article>
-                    <h3>Pains</h3>
-                    <blockquote>“great reviews but still gets no calls”</blockquote>
-                    <blockquote>“not showing up at all”</blockquote>
-                    <blockquote>“wait and hope the phone rings”</blockquote>
-                    <blockquote>“I haven’t gotten a single phone call.”</blockquote>
-                </article>
-                <article>
-                    <h3>Fears</h3>
-                    <blockquote>“I cannot figure out for the life of me how to get my name to pop up”</blockquote>
-                    <blockquote>“literally invisible”</blockquote>
-                    <blockquote>“Google support hasn’t been helpful, basically just saying competition”</blockquote>
-                </article>
-                <article>
-                    <h3>Hopes</h3>
-                    <blockquote>“having my name pop up as an option to give me a chance would be nice”</blockquote>
-                </article>
-            </div>
-            <p class="lang-note">Public threads on r/localseo and r/GoogleMyBusiness. Shortened. Not testimonials.</p>
-            <div class="vernacular">
-                <h3>Words they already use</h3>
-                <ul>
-                    <li>Map Pack</li>
-                    <li>Google Business Profile</li>
-                    <li>GMB</li>
-                    <li>near me</li>
-                    <li>service area</li>
-                    <li>SAB</li>
-                    <li>primary category</li>
-                    <li>verified</li>
-                    <li>reviews</li>
-                    <li>LSA</li>
-                    <li>Google Guaranteed</li>
-                    <li>citations</li>
-                </ul>
-            </div>
-        </section>
-
-        <section class="section" id="why">
-            <div class="section-intro">
-                <p class="kicker">The mechanism</p>
-                <h2><span>City Lead</span><span>Build</span></h2>
-                <p>Three parts. Why the phone stays quiet. What we change. And the name for that work, so it is not “just SEO.”</p>
-            </div>
-            <figure class="art-banner mg-stage">
-                <div class="mg-map" role="img" aria-label="Three glowing pins on a dark map">
-                    <span class="mg-orbit"></span>
-                    <span class="mg-pin"><b></b><i></i></span>
-                    <span class="mg-pin"><b></b><i></i></span>
-                    <span class="mg-pin"><b></b><i></i></span>
-                </div>
-                <figcaption>Three spots. That is the Map Pack.</figcaption>
-            </figure>
-            <ol class="reason-list">
-                <li>
-                    <span>01</span>
-                    <div>
-                        <h3>Why the phone stays quiet</h3>
-                        <p>The Map Pack shows three businesses. If the profile, the citations, and the city page do not match the job, you are not one of the three. The competitor who did that work gets the call. A listing that exists is not the same thing as a listing that ranks for the job.</p>
-                    </div>
-                </li>
-                <li>
-                    <span>02</span>
-                    <div>
-                        <h3>What we change</h3>
-                        <p>Look at the city and who is already in the Map Pack. Fill out the Google Business Profile for the jobs you sell. Make the name, phone, and address match. Write the service page for that city. Then watch calls, forms, and booked jobs.</p>
-                    </div>
-                </li>
-                <li>
-                    <span>03</span>
-                    <div>
-                        <h3>City Lead Build</h3>
-                        <p>That is the name. It is the listing plus the page, for one city and one job. Not a pile of visits. The website and the ads, when you want them, ask for the same job.</p>
-                    </div>
-                </li>
-            </ol>
-            <div class="mid-cta">
-                <a class="btn btn-light" href="#contact"><span class="btn-label"><span>Get a city lead plan</span><span>Get a city lead plan</span></span></a>
-            </div>
-        </section>
-
-        <section class="section" id="services">
-            <div class="section-intro">
-                <p class="kicker">Services</p>
-                <h2><span>What I</span><span>Actually Do</span></h2>
-                <p>Every service is pointed at the same outcome: a customer who hires you and pays.</p>
-            </div>
-            <div class="service-list" id="service-list">
-                <article class="service is-open">
-                    <button class="service-head" type="button">
-                        <span>01</span>
-                        <h3><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Local SEO</h3>
-                        <i class="fa-solid fa-plus"></i>
-                    </button>
-                    <div class="service-body">
-                        <p>Pages and local visibility built so the people searching are the ones who request a quote and hire the business.</p>
-                        <ul>
-                            <li>Offers and cities that produce paying jobs</li>
-                            <li>Pages that ask for the call or the quote</li>
-                            <li>Follow-up on the leads those pages create</li>
-                        </ul>
-                        <a class="btn btn-ghost" href="#contact"><span class="btn-label"><span>Get a city lead plan</span><span>Get a city lead plan</span></span></a>
-                    </div>
-                </article>
-                <article class="service">
-                    <button class="service-head" type="button">
-                        <span>02</span>
-                        <h3><i class="fa-solid fa-store" aria-hidden="true"></i> Google Business Profile</h3>
-                        <i class="fa-solid fa-plus"></i>
-                    </button>
-                    <div class="service-body">
-                        <p>The Google listing customers use when they are ready to call a local business and spend money.</p>
-                        <ul>
-                            <li>A profile that earns the call</li>
-                            <li>Name, phone, and address that match everywhere</li>
-                            <li>Reviews that help a buyer choose you</li>
-                        </ul>
-                        <a class="btn btn-ghost" href="#contact"><span class="btn-label"><span>Get a city lead plan</span><span>Get a city lead plan</span></span></a>
-                    </div>
-                </article>
-                <article class="service">
-                    <button class="service-head" type="button">
-                        <span>03</span>
-                        <h3><i class="fa-solid fa-window-maximize" aria-hidden="true"></i> Web Development</h3>
-                        <i class="fa-solid fa-plus"></i>
-                    </button>
-                    <div class="service-body">
-                        <p>Websites that turn a visitor into a lead: a call, a form, or a booked estimate.</p>
-                        <ul>
-                            <li>Service pages that sell the job</li>
-                            <li>WordPress and custom sites</li>
-                            <li>A clear way to request work</li>
-                        </ul>
-                        <a class="btn btn-ghost" href="#samples"><span class="btn-label"><span>See the samples</span><span>See the samples</span></span></a>
-                    </div>
-                </article>
-                <article class="service">
-                    <button class="service-head" type="button">
-                        <span>04</span>
-                        <h3><i class="fa-solid fa-bullhorn" aria-hidden="true"></i> Google Ads</h3>
-                        <i class="fa-solid fa-plus"></i>
-                    </button>
-                    <div class="service-body">
-                        <p>Ads that buy the leads the business wants now: calls, visits, and quote requests that can turn into revenue.</p>
-                        <ul>
-                            <li>Search ads for people ready to hire</li>
-                            <li>Performance Max</li>
-                            <li>Local campaigns for calls and visits</li>
-                        </ul>
-                        <a class="btn btn-ghost" href="#contact"><span class="btn-label"><span>Get a city lead plan</span><span>Get a city lead plan</span></span></a>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <section class="section" id="samples">
-            <div class="section-intro">
-                <p class="kicker">Web development</p>
-                <h2><span>Featured</span><span>Samples</span></h2>
-                <p>A business website and a one-city landing page, both built for a paving company. Open either one. These are samples, not a client report.</p>
-            </div>
-            <div class="sample-grid">
-                <a class="sample-card" href="https://hearthline-kappa.vercel.app/" target="_blank" rel="noopener">
-                    <span class="sample-shot">
-                        <img src="assets/sample-business.jpg" alt="Hearthline Paving business website, with the written-quote homepage" width="1440" height="900">
-                    </span>
-                    <span class="sample-kind">Business website</span>
-                    <strong>Hearthline Paving</strong>
-                    <p>The full site: services, the quote path, service area, and a way to ask for the job.</p>
-                    <span class="sample-go">Open the site</span>
-                </a>
-                <a class="sample-card" href="https://hearthline-kappa.vercel.app/boise-paving-quote/?v=c" target="_blank" rel="noopener">
-                    <span class="sample-shot">
-                        <img src="assets/sample-landing.jpg" alt="Boise paving quote landing page, with a site plan behind the headline" width="1440" height="900">
-                    </span>
-                    <span class="sample-kind">Landing page</span>
-                    <strong>Boise paving quote</strong>
-                    <p>One page for one city. The promise is in the headline, and the form is how someone asks for a written price.</p>
-                    <span class="sample-go">Open the page</span>
-                </a>
-            </div>
-        </section>
-
-        <section class="section" id="process">
-            <div class="section-intro">
-                <p class="kicker">Work process</p>
-                <h2><span>How a Local</span><span>Project Runs</span></h2>
-            </div>
-            <div class="process-stage">
-            <ol class="process-grid">
-                <li>
-                    <span>01</span>
-                    <h3>Research</h3>
-                    <p>Services, cities, and the competitors already sitting in the Map Pack.</p>
-                </li>
-                <li>
-                    <span>02</span>
-                    <h3>Profile and citations</h3>
-                    <p>Google Business Profile, NAP, and the listings that have to match the site.</p>
-                </li>
-                <li>
-                    <span>03</span>
-                    <h3>Pages and content</h3>
-                    <p>Titles, headings, internal links, and service pages written for that city.</p>
-                </li>
-                <li>
-                    <span>04</span>
-                    <h3>Leads</h3>
-                    <p>Calls, forms, and booked jobs. That is what we watch, because that is what pays the client.</p>
-                </li>
-            </ol>
-            </div>
-        </section>
-
-        <section class="section" id="work">
-            <div class="section-intro">
-                <p class="kicker">Proof</p>
-                <h2><span>The report.</span><span>Not a claim.</span></h2>
-                <p>Search Console from the live accounts. Open a card. This is the part you do not have to take my word for.</p>
-            </div>
-            <div class="results-block">
-                <div class="work-grid">
-                    <button class="work-card" type="button" data-full="assets/raphael_gsc_proof_1.png">
-                        <img src="assets/raphael_gsc_proof_1.png" alt="asphaltpro.ca Search Console: 113 clicks, up 163 percent, 12.7k impressions" loading="lazy">
-                        <span>asphaltpro.ca · 113 clicks, +163%</span>
-                    </button>
-                    <button class="work-card" type="button" data-full="assets/raphael_gsc_proof_2.png">
-                        <img src="assets/raphael_gsc_proof_2.png" alt="championgym.ca Search Console: 1.01k clicks, 36k impressions, position 9.3" loading="lazy">
-                        <span>championgym.ca · 1.01k clicks</span>
-                    </button>
-                    <button class="work-card" type="button" data-full="assets/gsc_cloud7_nationalconcrete.png">
-                        <img src="assets/gsc_cloud7_nationalconcrete.png" alt="National Concrete Polishing Search Console: 17.1k clicks and 4.81 million impressions" loading="lazy">
-                        <span>National Concrete · 17.1k clicks</span>
-                    </button>
-                    <button class="work-card" type="button" data-full="assets/gsc_cloud7_topgungarage.png">
-                        <img src="assets/gsc_cloud7_topgungarage.png" alt="Top Gun Garage Search Console: 1.31k clicks and 273k impressions" loading="lazy">
-                        <span>Top Gun Garage · 1.31k clicks</span>
-                    </button>
-                    <button class="work-card" type="button" data-full="assets/gsc_cloud7_robv.png">
-                        <img src="assets/gsc_cloud7_robv.png" alt="robv.ca Search Console: 1.62k clicks and 227k impressions" loading="lazy">
-                        <span>robv.ca · 1.62k clicks</span>
-                    </button>
-                    <button class="work-card" type="button" data-full="assets/gsc_cloud7_buyingutah.png">
-                        <img src="assets/gsc_cloud7_buyingutah.png" alt="Buying Utah Homes Search Console: 291 clicks and 59k impressions" loading="lazy">
-                        <span>Buying Utah Homes · 291 clicks</span>
-                    </button>
-                </div>
-            </div>
-            <div class="mid-cta">
-                <a class="btn btn-light" href="#contact"><span class="btn-label"><span>Get a city lead plan</span><span>Get a city lead plan</span></span></a>
-            </div>
-        </section>
-
-        <section class="section" id="offer">
-            <div class="section-intro">
-                <p class="kicker">The offer</p>
-                <h2><span>The work.</span><span>No price here.</span></h2>
-                <p>Send the city and the job you want. I will tell you who is sitting in the Map Pack and what the first month looks like. I do not list a rate on this page.</p>
-            </div>
-            <figure class="art-banner art-banner-short mg-stage">
-                <div class="mg-cards" role="img" aria-label="Three glass cards in violet light">
-                    <span></span><span></span><span></span>
-                    <i class="mg-spot"></i>
-                </div>
-            </figure>
-            <ul class="offer-stack">
-                <li><strong>Who is in the Map Pack</strong><span>The businesses already taking the call for that job, in that city.</span></li>
-                <li><strong>The Google listing</strong><span>Profile filled out for the services you actually sell. Primary category, services, photos, and a description in plain language.</span></li>
-                <li><strong>Name, phone, and address</strong><span>The same details on the listing and the other places Google checks.</span></li>
-                <li><strong>The city page</strong><span>A service page written for that city, so the site and the listing say the same thing.</span></li>
-                <li><strong>A way to hire you</strong><span>A call or a quote request. Not a page that only talks.</span></li>
-                <li><strong>What we watch</strong><span>Calls, forms, and booked jobs. That is the update I send.</span></li>
-                <li><strong>The site, if you need one</strong><span>WordPress or a custom build that asks for the job.</span></li>
-                <li><strong>Ads, if you want calls now</strong><span>Search and local campaigns for people ready to hire. This is newer work. I will not invent ad numbers.</span></li>
-            </ul>
-            <p class="ps"><strong>P.S.</strong> If the listing is already live and the phone is quiet, send the city anyway. A profile that exists is not the same as a profile that gets the call.</p>
-            <div class="mid-cta">
-                <a class="btn btn-light" href="#contact"><span class="btn-label"><span>Get a city lead plan</span><span>Get a city lead plan</span></span></a>
-            </div>
-        </section>
-
-        <section class="section" id="tools">
-            <div class="section-intro">
-                <p class="kicker">Tools</p>
-                <h2><span>Tools I</span><span>Use</span></h2>
-                <p>The SEO stack, plus the tools I use to research, write, and share the work.</p>
-            </div>
-        </section>
-        <div class="marquee tool-marquee" aria-hidden="true">
-                <div class="marquee-track">
-                    <div class="marquee-group">
-                        <span><b><img src="assets/tools/semrush.svg" alt="">Semrush</b></span>
-                        <span><b><img src="assets/tools/ahrefs.svg" alt="">Ahrefs</b></span>
-                        <span><b><img src="assets/tools/analytics.svg" alt="">Google Analytics</b></span>
-                        <span><b><img src="assets/tools/search-console.svg" alt="">Search Console</b></span>
-                        <span><b><img src="assets/tools/screamingfrog.svg" alt="">Screaming Frog</b></span>
-                        <span><b><img src="assets/tools/canva.png?v=2" alt="">Canva</b></span>
-                        <span><b><img src="assets/tools/grok.svg" alt="">Grok</b></span>
-                        <span><b><img src="assets/tools/googledrive.svg" alt="">Google Drive</b></span>
-                        <span><b><img src="assets/tools/claude.svg" alt="">Claude</b></span>
-                        <span><b><img src="assets/tools/perplexity.svg" alt="">Perplexity</b></span>
-                    </div>
-                    <div class="marquee-group">
-                        <span><b><img src="assets/tools/semrush.svg" alt="">Semrush</b></span>
-                        <span><b><img src="assets/tools/ahrefs.svg" alt="">Ahrefs</b></span>
-                        <span><b><img src="assets/tools/analytics.svg" alt="">Google Analytics</b></span>
-                        <span><b><img src="assets/tools/search-console.svg" alt="">Search Console</b></span>
-                        <span><b><img src="assets/tools/screamingfrog.svg" alt="">Screaming Frog</b></span>
-                        <span><b><img src="assets/tools/canva.png?v=2" alt="">Canva</b></span>
-                        <span><b><img src="assets/tools/grok.svg" alt="">Grok</b></span>
-                        <span><b><img src="assets/tools/googledrive.svg" alt="">Google Drive</b></span>
-                        <span><b><img src="assets/tools/claude.svg" alt="">Claude</b></span>
-                        <span><b><img src="assets/tools/perplexity.svg" alt="">Perplexity</b></span>
-                    </div>
-                </div>
-        </div>
-
-        <section class="section about" id="about">
-            <div class="about-copy">
-                <p class="kicker">About me</p>
-                <h2><span>Focused On</span><span>Paid Work</span></h2>
-                <p>I’m Kristian Mesa. I work remotely from South Cotabato, Philippines, with businesses in the US and Canada.</p>
-                <p>At Cloud 7 Agency I support 10+ clients so their listings and pages bring in customers who can hire them. On asphaltpro.ca and championgym.ca I handle that lead work more directly.</p>
-                <p>Outside client work I travel and play games. On the job, the question is simple: did this bring a lead, and did that lead become money?</p>
-                <div class="hero-actions">
-                    <a class="btn btn-light" href="#contact"><span class="btn-label"><span>Get a city lead plan</span><span>Get a city lead plan</span></span></a>
-                    <a class="btn btn-ghost" href="assets/Kristian-Mesa-CV.pdf" download><span class="btn-label"><span>Download CV</span><span>Download CV</span></span></a>
-                </div>
-            </div>
-            <div class="about-side">
-                <img src="assets/about-seaside.jpg" alt="Kristian Mesa standing by the sea" loading="lazy">
-                <ul class="stat-row">
-                    <li><strong>10+</strong><span>Clients</span></li>
-                    <li><strong>US &amp; CA</strong><span>Client markets</span></li>
-                </ul>
-            </div>
-        </section>
-
-        <section class="section" id="experience">
-            <div class="section-intro">
-                <p class="kicker">Experience</p>
-                <h2><span>Where I’ve</span><span>Done the Work</span></h2>
-            </div>
-            <div class="roles">
-                <article>
-                    <header>
-                        <div>
-                            <h3>SEO Specialist &amp; Local Optimization Consultant</h3>
-                            <p>Raphael Bergmann</p>
-                        </div>
-                        <time>May 2026</time>
-                    </header>
-                    <div class="client-links">
-                        <a href="https://asphaltpro.ca" target="_blank" rel="noopener">Asphalt Pro<span>asphaltpro.ca</span></a>
-                        <a href="https://championgym.ca" target="_blank" rel="noopener">Champion Gym<span>championgym.ca</span></a>
-                    </div>
-                    <ul>
-                        <li>Lead work for asphaltpro.ca and championgym.ca: people looking to hire a paving crew or join a gym.</li>
-                        <li>Listings, pages, and offers set up so those inquiries can become paid jobs and memberships.</li>
-                    </ul>
-                </article>
-                <article>
-                    <header>
-                        <div>
-                            <h3>SEO Specialist</h3>
-                            <p>Cloud 7 Agency</p>
-                        </div>
-                        <time>April 2024</time>
-                    </header>
-                    <div class="client-links">
-                        <a href="https://nationalconcretepolishing.net" target="_blank" rel="noopener">National Concrete Polishing<span>nationalconcretepolishing.net</span></a>
-                        <a href="https://topgun-garage.com" target="_blank" rel="noopener">Top Gun Garage<span>topgun-garage.com</span></a>
-                        <a href="https://buyingutahhouses.com" target="_blank" rel="noopener">Buying Utah Homes<span>buyingutahhouses.com</span></a>
-                        <a href="https://c7a.io" target="_blank" rel="noopener">C7A<span>c7a.io</span></a>
-                        <a href="https://buyingutahhouses.com" target="_blank" rel="noopener">Whetzel Home Collective<span>buyingutahhouses.com</span></a>
-                        <a href="https://aiseolocal.com" target="_blank" rel="noopener">AI SEO Local<span>aiseolocal.com</span></a>
-                        <a href="https://quickpassport.com" target="_blank" rel="noopener">QuickPassport<span>quickpassport.com</span></a>
-                        <a href="https://www.robv.ca" target="_blank" rel="noopener">Rob Visnjak Real Estate Group<span>robv.ca</span></a>
-                        <a href="https://southcoastcoatings.com/" target="_blank" rel="noopener">South Coast Coatings<span>southcoastcoatings.com</span></a>
-                    </div>
-                    <ul>
-                        <li>Support for 10+ small businesses that need customers, not a pile of traffic.</li>
-                        <li>Google listings and reviews that help a buyer pick up the phone.</li>
-                        <li>Pages and offers written so a visit can become a quote.</li>
-                        <li>Attention on the calls and jobs the client can invoice.</li>
-                    </ul>
-                </article>
-            </div>
-        </section>
-
-        <section class="section" id="faq">
-            <div class="faq-layout">
-                <div>
-                    <p class="kicker">Questions buyers ask</p>
-                    <h2><span>Before you</span><span>Send the city</span></h2>
-                    <p>Straight answers. No rate on this page.</p>
-                    <div class="art-square mg-phone mg-stage" role="img" aria-label="A glowing phone handset">
-                        <span class="mg-orb"></span>
-                        <span class="mg-ring"></span>
-                        <span class="mg-ring mg-ring-late"></span>
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.57 3.6 1 1 0 01-.25 1L6.6 10.8z"/></svg>
-                    </div>
-                </div>
-                <div class="faq-list">
-                    <article class="faq is-open">
-                        <button type="button">What do I actually get? <i class="fa-solid fa-plus"></i></button>
-                        <p>A City Lead Build. Who is in the Map Pack, a Google Business Profile filled out for the jobs you sell, matching name phone and address, and a service page for that city. Then we watch calls, forms, and booked jobs.</p>
-                    </article>
-                    <article class="faq">
-                        <button type="button">How fast does the phone ring? <i class="fa-solid fa-plus"></i></button>
-                        <p>I will not give you a day count. It depends on the city, the job, the reviews you already have, and how easy it is for someone to hire you. The first thing I can show you is who is taking the call right now.</p>
-                    </article>
-                    <article class="faq">
-                        <button type="button">Do you guarantee the Map Pack? <i class="fa-solid fa-plus"></i></button>
-                        <p>No. I do not promise a position, a percent, or “or it’s free.” I do the listing and the page, and I report the calls and booked jobs.</p>
-                    </article>
-                    <article class="faq">
-                        <button type="button">The listing is already up. Why is the phone quiet? <i class="fa-solid fa-plus"></i></button>
-                        <p>A profile that exists can still be missing the service, the city, or a page that matches it. The three spots in the Map Pack go to the businesses that line those up.</p>
-                    </article>
-                    <article class="faq">
-                        <button type="button">What is a Google Business Profile? <i class="fa-solid fa-plus"></i></button>
-                        <p>It is the Google listing, the one people still call GMB. It is what shows when someone searches the job near them and is ready to call.</p>
-                    </article>
-                    <article class="faq">
-                        <button type="button">Do you work with US and Canada businesses? <i class="fa-solid fa-plus"></i></button>
-                        <p>Yes. I work remotely from South Cotabato, Philippines, with owners and agencies in the US and Canada. Email and video calls.</p>
-                    </article>
-                    <article class="faq">
-                        <button type="button">Is the Cloud 7 work all yours? <i class="fa-solid fa-plus"></i></button>
-                        <p>Cloud 7 is team-assisted. I support 10+ clients there. asphaltpro.ca and championgym.ca are the accounts where I handle the lead work more directly.</p>
-                    </article>
-                    <article class="faq">
-                        <button type="button">Do you build the site and run ads? <i class="fa-solid fa-plus"></i></button>
-                        <p>Yes. The site is there to catch the lead. Google Ads is newer work: Search and local campaigns for people ready to hire. I will not invent ad results.</p>
-                    </article>
-                    <article class="faq">
-                        <button type="button">What do you need from me? <i class="fa-solid fa-plus"></i></button>
-                        <p>The city, the job you want, and the Google listing if you have one. Access to the profile and the site when we start. That is enough for the first look.</p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section class="section contact" id="contact">
-            <div>
-                <p class="kicker">Send the city</p>
-                <h2><span>Get a city</span><span>Lead plan</span></h2>
-                <p>Tell me the city and the job. I will tell you who is in the Map Pack and what the first month looks like. No rate on this page.</p>
-                <p class="ps"><strong>P.S.</strong> If you already paid someone and the phone is still quiet, say that in the message. Start with the listing you have.</p>
-                <ul class="contact-list">
-                    <li><a href="mailto:Kristian.vauno@gmail.com">Kristian.vauno@gmail.com</a></li>
-                    <li><a href="tel:09632634962">09632634962</a></li>
-                    <li>South Cotabato, Philippines</li>
-                    <li><a href="https://www.onlinejobs.ph/jobseekers/info/3367873" target="_blank" rel="noopener">OnlineJobs.ph profile</a></li>
-                    <li><a href="assets/Kristian-Mesa-CV.pdf" download>Download CV (PDF)</a></li>
-                </ul>
-            </div>
-            <form class="form" action="https://formsubmit.co/Kristian.vauno@gmail.com" method="POST">
-                <input type="hidden" name="_subject" value="New inquiry from Kristian Mesa portfolio">
-                <input type="hidden" name="_captcha" value="false">
-                <input type="hidden" name="_template" value="table">
-                <label>Your name <input type="text" name="name" required placeholder="Your name"></label>
-                <label>Your email <input type="email" name="email" required placeholder="you@company.com"></label>
-                <label>Subject <input type="text" name="subject" id="subject" required placeholder="Local SEO, a website, or Google Ads"></label>
-                <div class="chips" id="topic-chips">
-                    <button type="button" data-topic="Local SEO">Local SEO</button>
-                    <button type="button" data-topic="Google Business Profile">GBP</button>
-                    <button type="button" data-topic="Web Development">Web Development</button>
-                    <button type="button" data-topic="Google Ads">Google Ads</button>
-                </div>
-                <label>Message <textarea name="message" rows="5" required placeholder="What jobs do you want coming in, and in which city?"></textarea></label>
-                <button class="btn btn-light" type="submit"><span class="btn-label"><span>Send the city and the job</span><span>Send the city and the job</span></span></button>
-            </form>
-        </section>
-    </main>
-
-    <footer class="footer">
-        <div>
-            <strong>Kristian Mesa</strong>
-            <p>Leads and revenue for local businesses, through the listing, the website, and Google Ads.</p>
-        </div>
-        <nav>
-            <a href="#work">Proof</a>
-            <a href="#samples">Samples</a>
-            <a href="#offer">Offer</a>
-            <a href="#about">About</a>
-            <a href="#faq">FAQ</a>
-            <a href="#contact">Get a city lead plan</a>
-            <a href="assets/Kristian-Mesa-CV.pdf" download>CV</a>
-        </nav>
-        <p class="fine">South Cotabato, Philippines · <a href="mailto:Kristian.vauno@gmail.com">Kristian.vauno@gmail.com</a></p>
-    </footer>
-
-    <dialog class="lightbox" id="lightbox">
-        <button type="button" class="lightbox-close" aria-label="Close">Close</button>
-        <img alt="">
-    </dialog>
-
-    <div class="cursor" id="cursor" aria-hidden="true">
-        <span class="cursor-dot"></span>
-        <span class="cursor-ring"></span>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="ne" viewBox="0 0 24 24"><path d="M5 19 19 5M5.5 5H19v13.5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 3v18m-7.5-7.5L12 21l7.5-7.5"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="7.5" r="4"/><path d="M1.5 21v-2.3a5 5 0 0 1 5-5h5a5 5 0 0 1 5 5V21M16 4a3.7 3.7 0 0 1 0 7m2 3a5 5 0 0 1 4.5 5v2"/></symbol>
+    <symbol id="growth" viewBox="0 0 24 24"><path d="m2 18 7-7 4 4 9-10m-7 0h7v7"/></symbol>
+    <symbol id="click" viewBox="0 0 24 24"><path d="M9 9 22 14l-5.2 2.4L14.3 22zM3 3l2.4 2.4M9 1v3m6-1-2 2M1 9h3m-1 6 2-2"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M1 12c6-10.5 16-10.5 22 0C17 22.5 7 22.5 1 12Z"/><circle cx="12" cy="12" r="3.4"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><path d="M7.8 3 10 8l-2.6 2.3q1.6 4.1 6.3 6.3L16 14l5 2.2v3q0 2-2.3 2C10 21 3 14 2.8 5.3Q2.8 3 5 3Z"/></symbol>
+  </svg>
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Kristian Mesa home"><img src="assets/monogram.svg" alt="" width="42" height="34">Kristian Mesa</a>
+      <nav aria-label="Main" id="nav">
+        <a href="#top" aria-current="location">Home</a>
+        <a href="#work">Work</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+      </nav>
+      <a href="#contact" class="btn nav-contact">Let’s talk <svg aria-hidden="true"><use href="#ne"/></svg></a>
+      <button class="toggle" aria-label="Menu" aria-controls="nav" aria-expanded="false" hidden><span></span><span></span></button>
     </div>
-    <script src="app.js?v=8"></script>
+  </header>
+
+  <main id="main">
+    <div class="hero">
+      <div class="wrap hero-layout">
+        <div class="intro">
+          <div class="hello">
+            <span class="avatar"><img src="assets/about-seaside.jpg" alt="Kristian Mesa" width="1600" height="1200"></span>
+            <span>Hi, I’m Kristian Mesa</span>
+          </div>
+          <h1>I help local<br>businesses get<br><em>found &amp; booked.</em></h1>
+          <p>I’m a local SEO specialist and web developer helping service businesses in the US and Canada turn Google searches into calls and bookings.</p>
+          <div class="actions">
+            <a class="btn primary" href="#work">View my work <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="btn secondary" href="assets/Kristian-Mesa-CV.pdf" download>Download CV <svg aria-hidden="true"><use href="#download"/></svg></a>
+          </div>
+        </div>
+        <div class="visual" aria-hidden="true">
+          <div class="grid"></div>
+          <div class="scene">
+            <img class="city" src="assets/map.webp" width="1280" height="1280" fetchpriority="high" alt="">
+            <svg class="route" viewBox="0 0 640 640">
+              <path pathLength="100" d="M89 428 131 445 Q139 448 145 443 L191 409 Q197 405 205 408 L233 419 Q241 422 249 419 L294 405 Q301 403 307 406 L326 413"/>
+              <path pathLength="100" d="M532 404 501 427 Q495 432 487 429 L436 409 Q428 406 422 410 L392 432 Q386 436 377 434 L320 418"/>
+            </svg>
+            <div class="beacon"></div>
+            <div class="float"><img src="assets/pin.webp" width="1280" height="1280" fetchpriority="high" alt=""></div>
+            <svg class="stars" viewBox="0 0 640 640" fill="currentColor">
+              <defs><path id="shine" d="M0-15C1-3 3-1 15 0 3 1 1 3 0 15-1 3-3 1-15 0-3-1-1-3 0-15Z"/></defs>
+              <use href="#shine" transform="translate(142 204) scale(.85)"/>
+              <use href="#shine" transform="translate(519 115) scale(.55)"/>
+              <use href="#shine" transform="translate(570 273) scale(1.2)"/>
+              <use href="#shine" transform="translate(73 470) scale(.5)"/>
+              <use href="#shine" transform="translate(505 525) scale(.72)"/>
+              <use href="#shine" transform="translate(214 76) scale(.42)"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="wrap stats" role="group" aria-label="Client highlights">
+      <a href="#about"><svg aria-hidden="true"><use href="#people"/></svg><span><b>10+</b>Clients supported</span></a>
+      <a href="#asphalt"><svg aria-hidden="true"><use href="#growth"/></svg><span><b>+163%</b>Clicks · Asphalt Pro</span></a>
+      <a href="#champion"><svg aria-hidden="true"><use href="#click"/></svg><span><b>1.01K</b>Clicks · Champion Gym</span></a>
+      <a href="#agency"><svg aria-hidden="true"><use href="#eye"/></svg><span><b>4.81M</b>Impressions · National Concrete</span></a>
+    </div>
+
+    <section id="work" class="wrap section">
+      <div class="heading">
+        <div><p class="label">Selected work</p><h2>SEO case studies<span>.</span></h2></div>
+        <a class="text-link" href="#samples">Jump to websites <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="cases">
+        <article class="case" id="asphalt">
+          <div class="result">
+            <p class="metric">Organic clicks <strong>+163%</strong></p>
+            <div class="bars">
+              <div class="row"><div>First 28 days</div><div><span style="--bar:38.05%"></span><b>43</b></div></div>
+              <div class="row"><div>Next 28 days</div><div><span style="--bar:100%"></span><b>113</b></div></div>
+            </div>
+          </div>
+          <div class="details">
+            <p class="scope">Paving · Local SEO</p>
+            <h3>Asphalt Pro</h3>
+            <p>I worked on the Google listing and service pages so homeowners searching for a paving crew could find the right service and request a quote.</p>
+            <a class="text-link report-link" aria-label="View case study for Asphalt Pro" href="assets/raphael_gsc_proof_1.png" data-title="Asphalt Pro" data-report="paving">View case study <svg aria-hidden="true"><use href="#ne"/></svg></a>
+          </div>
+        </article>
+        <article class="case" id="champion">
+          <div class="result gym">
+            <p class="metric">Google Search <strong>3 months</strong></p>
+            <dl class="gym-metrics">
+              <div><dt>Clicks</dt><dd>1.01K</dd></div>
+              <div><dt>Impressions</dt><dd>36K</dd></div>
+              <div><dt>Avg. position</dt><dd>9.3</dd></div>
+            </dl>
+          </div>
+          <div class="details">
+            <p class="scope">Fitness · Local SEO</p>
+            <h3>Champion Gym</h3>
+            <p>I helped connect the gym’s local listing with its membership pages so people looking for a gym nearby could explore their options and get in touch.</p>
+            <a class="text-link report-link" aria-label="View case study for Champion Gym" href="assets/raphael_gsc_proof_2.png" data-title="Champion Gym" data-report="fitness">View case study <svg aria-hidden="true"><use href="#ne"/></svg></a>
+          </div>
+        </article>
+      </div>
+      <details id="agency">
+        <summary>More results with Cloud 7 Agency <svg aria-hidden="true"><use href="#plus"/></svg></summary>
+        <p>I supported the agency team with local listings, on-page SEO and content. Each Google Search Console report covers its own date range.</p>
+        <div class="reports">
+          <a href="assets/gsc_cloud7_nationalconcrete.png" class="report-link" data-title="National Concrete Polishing">National Concrete Polishing <span>17.1K clicks · 4.81M impressions</span><svg aria-hidden="true"><use href="#ne"/></svg></a>
+          <a href="assets/gsc_cloud7_topgungarage.png" class="report-link" data-title="Top Gun Garage">Top Gun Garage <span>1.31K clicks · 273K impressions</span><svg aria-hidden="true"><use href="#ne"/></svg></a>
+          <a href="assets/gsc_cloud7_robv.png" class="report-link" data-title="Rob Visnjak Real Estate Group">Rob Visnjak Real Estate Group <span>1.62K clicks · 227K impressions</span><svg aria-hidden="true"><use href="#ne"/></svg></a>
+          <a href="assets/gsc_cloud7_buyingutah.png" class="report-link" data-title="Buying Utah Homes">Buying Utah Homes <span>291 clicks · 59K impressions</span><svg aria-hidden="true"><use href="#ne"/></svg></a>
+        </div>
+      </details>
+    </section>
+    <section id="samples" class="wrap section">
+      <p class="label">Web development</p>
+      <h2>Website projects<span>.</span></h2>
+      <p class="summary">Two concept builds for Hearthline Paving. One gives visitors room to explore, while the other takes them straight to a quote.</p>
+      <div class="projects">
+        <a href="https://hearthline-kappa.vercel.app/" target="_blank" rel="noopener">
+          <div class="shot"><img src="assets/sample-business.jpg" alt="Hearthline homepage with paving services and a quote request" width="1424" height="805" loading="lazy"></div>
+          <div class="project-name"><h3>Hearthline Paving</h3><svg aria-hidden="true"><use href="#ne"/></svg></div>
+          <p>Business website · Services and coverage area</p>
+        </a>
+        <a href="https://hearthline-kappa.vercel.app/boise-paving-quote/?v=c" target="_blank" rel="noopener">
+          <div class="shot"><img src="assets/sample-landing.jpg" alt="Boise driveway and parking lot paving quote page" width="1424" height="805" loading="lazy"></div>
+          <div class="project-name"><h3>Boise paving quote</h3><svg aria-hidden="true"><use href="#ne"/></svg></div>
+          <p>Landing page · Single-city quote form</p>
+        </a>
+      </div>
+    </section>
+    <section id="services" class="wrap section service-layout">
+      <div>
+        <p class="label">Services</p>
+        <h2>How I can help<span>.</span></h2>
+      </div>
+      <div class="services">
+        <details name="service" open>
+          <summary><svg aria-hidden="true"><use href="#search"/></svg>Local SEO<svg aria-hidden="true"><use href="#plus"/></svg></summary>
+          <p>I research the phrases people use to find your services, check your website for technical issues and build pages for the cities you serve. I track clicks, calls and quote requests so we can see which pages bring in inquiries.</p>
+        </details>
+        <details name="service">
+          <summary><svg aria-hidden="true"><use href="#pin"/></svg>Google Business Profile<svg aria-hidden="true"><use href="#plus"/></svg></summary>
+          <p>I update your categories, services, photos and service area on Google Maps. I also check that your business details match across local directories and help you plan how to collect and respond to reviews.</p>
+        </details>
+        <details name="service">
+          <summary><svg aria-hidden="true"><use href="#code"/></svg>Web development<svg aria-hidden="true"><use href="#plus"/></svg></summary>
+          <p>I build responsive WordPress and custom websites for local services. Each page answers a customer’s questions about what you offer, where you work and how to request a quote.</p>
+        </details>
+        <details name="service">
+          <summary><svg aria-hidden="true"><use href="#click"/></svg>Google Ads<svg aria-hidden="true"><use href="#plus"/></svg></summary>
+          <p>I set up Search campaigns around a specific service and location, connect the ads to a matching landing page and track which search terms lead to calls or forms.</p>
+        </details>
+      </div>
+    </section>
+    <section id="about" class="wrap section">
+      <div class="about-layout">
+        <div class="photo"><img src="assets/profile_photo.jpg" width="768" height="1024" alt="Kristian on a suspension bridge in a pine forest" loading="lazy"></div>
+        <div class="bio">
+          <p class="label">About me</p>
+          <h2>I’m Kristian Mesa<span>.</span></h2>
+          <p>I’m a local SEO specialist and web developer based in South Cotabato, Philippines. I work remotely with businesses and agencies in the US and Canada.</p>
+          <p>I like working on both sides of a search. What makes someone choose a paving company on Google Maps? Once they land on the site, can they get an estimate from their phone?</p>
+          <p>When I’m away from my desk, I’m usually planning a trip or playing video games.</p>
+          <div class="roles">
+            <div><h3>Raphael Bergmann</h3><time datetime="2026-05">May 2026</time><p>SEO Specialist &amp; Local Optimization Consultant</p></div>
+            <div><h3>Cloud 7 Agency</h3><time datetime="2024-04">April 2024</time><p>SEO Specialist</p></div>
+          </div>
+          <details class="clients">
+            <summary>Client websites <svg aria-hidden="true"><use href="#plus"/></svg></summary>
+            <p>With Raphael Bergmann</p>
+            <div>
+              <a href="https://asphaltpro.ca" target="_blank" rel="noopener">Asphalt Pro</a>
+              <a href="https://championgym.ca" target="_blank" rel="noopener">Champion Gym</a>
+            </div>
+            <p>With Cloud 7 Agency</p>
+            <div>
+              <a href="https://nationalconcretepolishing.net" target="_blank" rel="noopener">National Concrete Polishing</a>
+              <a href="https://topgun-garage.com" target="_blank" rel="noopener">Top Gun Garage</a>
+              <a href="https://buyingutahhouses.com" target="_blank" rel="noopener">Buying Utah Homes</a>
+              <a href="https://c7a.io" target="_blank" rel="noopener">C7A</a>
+              <a href="https://aiseolocal.com" target="_blank" rel="noopener">AI SEO Local</a>
+              <a href="https://quickpassport.com" target="_blank" rel="noopener">QuickPassport</a>
+              <a href="https://www.robv.ca" target="_blank" rel="noopener">Rob Visnjak Real Estate Group</a>
+              <a href="https://southcoastcoatings.com/" target="_blank" rel="noopener">South Coast Coatings</a>
+            </div>
+          </details>
+          <a class="text-link" href="assets/Kristian-Mesa-CV.pdf" download>Download my CV <svg aria-hidden="true"><use href="#download"/></svg></a>
+        </div>
+      </div>
+      <div class="tools" id="tools">
+        <h3>Tools I use</h3>
+        <ul>
+          <li><img src="assets/tools/semrush.svg" alt="" loading="lazy">Semrush</li>
+          <li><img src="assets/tools/ahrefs.svg" alt="" loading="lazy">Ahrefs</li>
+          <li><img src="assets/tools/analytics.svg" alt="" loading="lazy">Google Analytics</li>
+          <li><img src="assets/tools/search-console.svg" alt="" loading="lazy">Search Console</li>
+          <li><img src="assets/tools/screamingfrog.svg" alt="" loading="lazy">Screaming Frog</li>
+          <li><img src="assets/tools/canva.png" alt="" loading="lazy">Canva</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="wrap section contact-layout">
+        <div>
+          <p class="label">Contact</p>
+          <h2>Let’s work<br><em>together.</em></h2>
+          <p>Tell me where you work and which services you’d like more people to find. A link to your website or Google listing is a great place to start.</p>
+          <address>
+            <a href="mailto:Kristian.vauno@gmail.com"><svg aria-hidden="true"><use href="#mail"/></svg>Kristian.vauno@gmail.com</a>
+            <a href="tel:+639632634962"><svg aria-hidden="true"><use href="#phone"/></svg>+63 963 263 4962</a>
+            <a href="https://www.onlinejobs.ph/jobseekers/info/3367873" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ne"/></svg>OnlineJobs.ph profile</a>
+          </address>
+        </div>
+        <form class="form" action="https://formsubmit.co/Kristian.vauno@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="New inquiry from Kristian Mesa portfolio">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_template" value="table">
+          <label>Name<input name="name" required autocomplete="name" placeholder="Your name"></label>
+          <label>Email<input name="email" type="email" required autocomplete="email" placeholder="you@company.com"></label>
+          <label>What do you need?
+            <select name="subject" required>
+              <option value="" disabled selected>Choose a service</option>
+              <option>Local SEO</option>
+              <option>Google Business Profile</option>
+              <option>Web development</option>
+              <option>Google Ads</option>
+              <option>Something else</option>
+            </select>
+          </label>
+          <label>Message<textarea name="message" rows="4" required placeholder="Tell me about your business and goals"></textarea></label>
+          <button class="btn primary" type="submit">Send message <svg aria-hidden="true"><use href="#ne"/></svg></button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>© <span id="year">2026</span> Kristian Mesa</span>
+    <a href="#top" class="text-link">Back to top <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
+
+  <template id="paving">
+    <p>Homeowners looking for a local paving contractor need to check coverage and ask for an estimate. My work with Raphael Bergmann focused on the Google listing, the service pages and the quote offer.</p>
+    <p>Over two consecutive 28-day periods, organic clicks rose from 43 to 113. The site also appeared in over four times as many search results.</p>
+    <table>
+      <caption>Google Search Console · AsphaltPro.ca</caption>
+      <thead><tr><th>Metric</th><th>First 28 days</th><th>Next 28 days</th></tr></thead>
+      <tbody>
+        <tr><th>Clicks</th><td>43</td><td>113</td></tr>
+        <tr><th>Impressions</th><td>3.03K</td><td>12.7K</td></tr>
+        <tr><th>Avg. position</th><td>31.3</td><td>20</td></tr>
+        <tr><th>Click rate</th><td>1.4%</td><td>0.9%</td></tr>
+      </tbody>
+    </table>
+    <p>The click rate fell as visibility expanded. I’d next check which new queries get impressions but few clicks and refine the page titles for those searches.</p>
+  </template>
+  <template id="fitness">
+    <p>The goal was to help people comparing nearby gyms find membership information and contact the gym. I worked with Raphael Bergmann on the listing, the pages people visited from search and the membership offer.</p>
+    <p>In the three-month Search Console view, ChampionGym.ca recorded about 36,000 impressions and 1,010 clicks. The average search position was 9.3.</p>
+    <p>These figures measure search traffic. To see how many people joined the gym, I’d compare inquiries from those pages with the gym’s membership records.</p>
+  </template>
+  <dialog id="report" aria-labelledby="report-title">
+    <div class="dialog-body">
+      <form method="dialog"><button aria-label="Close report" autofocus><svg aria-hidden="true"><use href="#plus"/></svg></button></form>
+      <p class="label">Search Console</p>
+      <h2 id="report-title"></h2>
+      <div id="story"></div>
+      <a id="full" target="_blank" rel="noopener">
+        <img id="chart" alt="">
+        <span class="text-link">Open full-size report <svg aria-hidden="true"><use href="#ne"/></svg></span>
+      </a>
+    </div>
+  </dialog>
 </body>
 </html>
