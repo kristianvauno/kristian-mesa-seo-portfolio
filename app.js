@@ -119,6 +119,22 @@ function resetScene() {
   hero.style.removeProperty('--back-y');
 }
 
+// Tilt the hardware around a stationary preview area so its motion never moves the pointer target.
+const previews = document.querySelectorAll('.projects .shot');
+function tiltDevices(event) {
+  const shot = event.currentTarget;
+  const rect = shot.getBoundingClientRect();
+  const x = (event.clientX - rect.left) / rect.width - .5;
+  const y = (event.clientY - rect.top) / rect.height - .5;
+  shot.style.setProperty('--turn', x * 14 + 'deg');
+  shot.style.setProperty('--pitch', -y * 8 + 'deg');
+}
+function resetDevices(shot) {
+  shot.style.removeProperty('--turn');
+  shot.style.removeProperty('--pitch');
+}
+previews.forEach(shot => shot.addEventListener('pointerleave', () => resetDevices(shot)));
+
 // The visitor can stop looping motion independently of the system setting.
 const page = document.documentElement;
 const motionButton = document.querySelector('.motion-toggle');
@@ -130,9 +146,14 @@ function updateMotion() {
   motionButton.title = label;
   if (playing && motion.matches) {
     hero.addEventListener('pointermove', tiltScene);
+    previews.forEach(shot => shot.addEventListener('pointermove', tiltDevices));
   } else {
     hero.removeEventListener('pointermove', tiltScene);
     resetScene();
+    previews.forEach(shot => {
+      shot.removeEventListener('pointermove', tiltDevices);
+      resetDevices(shot);
+    });
   }
 }
 
@@ -156,6 +177,7 @@ if ('IntersectionObserver' in window) {
     }
   });
   ambient.observe(hero);
+  previews.forEach(shot => ambient.observe(shot));
   document.querySelectorAll('main > section').forEach(section => ambient.observe(section));
 
   // Add one entrance on arrival. Nothing is hidden while waiting for the observer.

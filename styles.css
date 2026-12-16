@@ -142,66 +142,60 @@ dd{font:680 clamp(1.9rem,3.4vw,3.3rem)/1.2 var(--display);color:#bdceff;letter-s
 .views button:hover{color:white;background:#ffffff0c}
 .views button[aria-pressed=true]{color:#140d25;background:#b69cff}
 .views button svg{stroke-width:1.65}
+/* The devices sit directly on the page. Only contact shadows sit underneath. */
 .shot{
-  --light:#dbcaff;
-  --mid:#9380d5;
-  --rim:#50418b;
-  --shade:#21143d;
-  --glide:.6s cubic-bezier(.22,.7,.24,1);
+  --glide:.62s cubic-bezier(.22,.7,.24,1);
   position:relative;
-  overflow:hidden;
   container-type:inline-size;
   transition:aspect-ratio var(--glide);
   aspect-ratio:1.48;
-  border-radius:22px;
-  background:
-    radial-gradient(ellipse 70% 17% at 47% 91%,var(--light),transparent),
-    radial-gradient(ellipse 93% 60% at 30% 94%,var(--mid),transparent),
-    radial-gradient(ellipse 85% 108% at 16% 8%,var(--light),var(--mid) 55%,var(--rim) 100%);
-  box-shadow:inset 0 0 0 1px #ffffff26;
 }
-.projects a+a .shot{--light:#c4d6ff;--mid:#819ad0;--rim:#384573;--shade:#0d1737}
 .studio{
-  position:absolute;
-  inset:0;
-  perspective:170cqw;
+  position:absolute;inset:0;
+  perspective:184cqw;
   perspective-origin:50% 31%;
   isolation:isolate;
 }
 .studio::before,.studio::after{
-  content:"";
-  position:absolute;
-  background:radial-gradient(closest-side,var(--shade),transparent);
-  filter:blur(.8cqw);
-  transition:opacity .35s,transform var(--glide);
+  content:"";position:absolute;
+  background:radial-gradient(closest-side,#010109dc,transparent);
+  transition:opacity .4s,transform var(--glide);
 }
-.studio::before{width:63%;left:9%;height:13%;bottom:5%;opacity:.66;transform:rotate(-3deg)}
-.studio::after{width:32%;right:34%;height:7%;bottom:3.8%;opacity:.86;transform:translateX(33cqw) rotate(5deg)}
+.studio::before{width:52%;left:18%;height:11%;bottom:1%;transform:rotate(-3deg)}
+.studio::after{width:32%;right:34%;height:8%;bottom:1%;transform:translateX(33cqw) rotate(5deg)}
+/* Layout, pointer tilt and the floating motion use separate transform layers. */
 .display,.phone{
   position:absolute;
   transform-style:preserve-3d;
-  transition:transform var(--glide),opacity .34s;
+  transition:transform var(--glide),opacity .4s;
 }
+.device,.monitor,.shell{position:relative;transform-style:preserve-3d}
 .display{
   width:74%;left:6.5%;top:11%;
-  transform:rotateY(17deg);
+  transform:rotateY(calc(20deg + var(--turn,0deg))) rotateX(var(--pitch,0deg));
 }
 .monitor{
-  position:relative;
+  --depth:2.2cqw;
   padding:1.48% 1.48% 2.4%;
   border-radius:1.8cqw;
   background:linear-gradient(116deg,#2b2a36,#0b0a12 33%,#15141b 85%,#302f36);
-  box-shadow:
-    inset 0 0 0 .14cqw #a9a6b1,
-    inset 0 0 0 .28cqw #151521,
-    -.18cqw .04cqw #696677,
-    -.4cqw .08cqw #34313e,
-    -.56cqw .12cqw #a09fb5,
-    -.7cqw .15cqw #565466,
-    -.77cqw .16cqw #302c43,
-    -.9cqw 1.5cqw 2.8cqw #140d323b;
+  box-shadow:inset 0 0 0 .17cqw #bbb9c9,inset 0 0 0 .32cqw #151521;
   transform:rotateX(-4deg);
 }
+/* A rear plate and two side faces give the hardware thickness as it turns. */
+.edge{
+  position:absolute;inset:0;transform-style:preserve-3d;
+  border-radius:inherit;
+  background:linear-gradient(#dbdbe8,#565465 12%,#9998a9 78%,#464553);
+  transform:translateZ(calc(-1 * var(--depth)));
+  box-shadow:0 1.6cqw 3cqw #03020b70;
+}
+.edge::before,.edge::after{
+  content:"";position:absolute;top:4%;bottom:4%;width:var(--depth);
+  background:linear-gradient(#bdbbce,#6b6a7b 14%,#b3b5c7 38%,#464656 75%,#8b8999);
+}
+.edge::before{left:0;transform-origin:left;transform:rotateY(-90deg)}
+.edge::after{right:0;transform-origin:right;transform:rotateY(90deg)}
 .monitor img{width:100%;border-radius:.58cqw}
 .monitor::after,.shell::after{
   content:"";
@@ -240,51 +234,52 @@ dd{font:680 clamp(1.9rem,3.4vw,3.3rem)/1.2 var(--display);color:#bdceff;letter-s
 /* Render the phone near its solo size to keep text sharp during the zoom. */
 .phone{
   width:42%;left:50%;top:50%;
-  transform:translate(-50%,-50%) translate(33cqw,6.9cqw) rotateY(-17deg) rotateX(-4deg) scale(.5);
+  transform:translate(-50%,-50%) translate3d(32cqw,6cqw,3cqw)
+    rotateY(calc(-24deg + var(--turn,0deg) * 1.25)) rotateX(calc(-4deg + var(--pitch,0deg))) scale(.5);
 }
 .shell{
-  position:relative;
+  --depth:3.1cqw;
   background:linear-gradient(#dddde7,#dddde7) center calc(100% - 1.1cqw)/30% .5cqw no-repeat,#09090f;
-  border:.48cqw solid #bbb9c8;
+  border:.48cqw solid #cccbd7;
   padding:11.5% 3.5% 7%;
   border-radius:15% / 7%;
-  box-shadow:
-    inset 0 0 0 .32cqw #393941,
-    0 0 0 .24cqw #211f2d,
-    .48cqw .04cqw #888997,
-    .92cqw .06cqw #5a5968,
-    1.24cqw .08cqw #383849,
-    1.46cqw .08cqw #1a1b29,
-    -1.4cqw 2.2cqw 4cqw #110e2440;
+  box-shadow:inset 0 0 0 .32cqw #393941,0 0 0 .24cqw #211f2d;
 }
+.shell .edge{inset:-.48cqw;box-shadow:-1cqw 2cqw 4cqw #02010a99}
+.shell .edge::before,.shell .edge::after{top:7%;bottom:7%}
 .shell img{width:100%;border-radius:7.5% / 3.3%}
 .shell::before{
-  content:"";position:absolute;top:26%;right:-5.4%;height:13%;width:2.5%;
+  content:"";position:absolute;top:26%;right:-2.6%;height:13%;width:2%;transform:translateZ(-1.4cqw);
   border-radius:2cqw;background:linear-gradient(90deg,#383949,#c3c4d5,#23212e);
   box-shadow:0 .3cqw .3cqw #0008;
 }
 .lens,.lens::before{position:absolute;border-radius:4cqw}
 .lens{background:#24242f;width:19%;height:.68cqw;left:40.5%;top:2.4%}
 .lens::before{content:"";width:1.36cqw;height:1.36cqw;top:-.34cqw;right:-3.2cqw;background:radial-gradient(circle at 65% 35%,#968bdf,#202336 45%,#201d29 80%)}
-@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
-  .projects[data-view=both] a:hover .display{transform:rotateY(9deg) translateY(-1.4cqw)}
-  .projects[data-view=both] a:hover .phone{transform:translate(-50%,-50%) translate3d(33cqw,4.3cqw,3cqw) rotateY(-9deg) rotateX(0deg) scale(.5)}
-  .projects a:hover .studio::before,.projects a:hover .studio::after{opacity:.42}
+.projects[data-view=desktop] .display{
+  transform:translate(10%,-2%) rotateY(calc(10deg + var(--turn,0deg))) rotateX(var(--pitch,0deg)) scale(1.075);
 }
-.projects[data-view=desktop] .display{transform:translateX(10%) rotateY(5deg) scale(1.075)}
-.projects[data-view=desktop] .phone{transform:translate(-50%,-50%) translate(65cqw,6.9cqw) rotateY(-35deg) rotateX(-4deg) scale(.5);opacity:0}
+.projects[data-view=desktop] .phone{
+  transform:translate(-50%,-50%) translate3d(37cqw,6cqw,-32cqw) rotateY(-68deg) rotateX(-4deg) scale(.36);
+  opacity:0;
+}
 .projects[data-view=desktop] .studio::after,
 .projects[data-view=mobile] .studio::before{opacity:0}
-.projects[data-view=desktop] .studio::before{transform:translate(16%,16%)}
+.projects[data-view=desktop] .studio::before{transform:translateX(14%)}
 .projects[data-view=mobile] .shot{aspect-ratio:1.08}
-.projects[data-view=mobile] .display{opacity:0;transform:translateX(-132%) rotateY(42deg)}
-.projects[data-view=mobile] .phone{transform:translate(-50%,-50%) translate(0,0) rotateY(-6deg) rotateX(0deg) scale(.9)}
-.projects[data-view=mobile] .studio::after{transform:translateY(24%) scaleX(1.6)}
+.projects[data-view=mobile] .display{
+  opacity:0;
+  transform:translate3d(-15cqw,0,-40cqw) rotateY(68deg) rotateX(0deg) scale(.72);
+}
+.projects[data-view=mobile] .phone{
+  transform:translate(-50%,-50%) translate3d(0,0,0) rotateY(calc(-14deg + var(--turn,0deg)))
+    rotateX(var(--pitch,0deg)) scale(var(--zoom,.9));
+}
+.projects[data-view=mobile] .studio::after{transform:scaleX(1.55)}
 @media(max-width:900px){
   .views{width:min(100%,370px);padding:4px;gap:2px}
   .views button{flex:1;font-size:clamp(.75rem,3.5vw,.88rem);padding:11px 4px;gap:5px}
-  .projects[data-view=mobile] .shot{aspect-ratio:.85}
-  .projects[data-view=mobile] .phone{transform:translate(-50%,-50%) translate(0,0) rotateY(-6deg) rotateX(0deg) scale(1.14)}
+  .projects[data-view=mobile] .shot{aspect-ratio:.85;--zoom:1.14}
 }
 .project-name{font-size:1.33rem;margin:23px 0 8px;gap:6px}
 .project-name h3{font-size:clamp(1.45rem,2.2vw,1.9rem)}
@@ -415,14 +410,31 @@ html[data-motion=off] .motion-toggle path:first-child{display:none}
   .shown .label::before{transform-origin:left;animation:grow .72s var(--ease) backwards}
   .case.shown .row span{animation:grow .85s var(--ease) .13s backwards}
   .case.shown .row:nth-child(2) span{animation-delay:.23s}
-  .projects a.shown .phone{animation:slide-in .85s var(--ease) .06s backwards}
+  /* Turn each device into view, then let it move on its own axis. */
+  .projects a.shown .device{
+    --entry:32deg;
+    animation:slide-in 1.1s var(--ease) backwards,
+      monitor-turn 8s ease-in-out infinite var(--loop,paused);
+  }
+  .projects a.shown .phone .device{
+    --entry:-44deg;
+    animation:slide-in 1.15s var(--ease) .12s backwards,
+      phone-lift 5.8s ease-in-out infinite var(--loop,paused);
+  }
+  .projects a+a.shown .display .device{animation-delay:.09s,-2.4s}
+  .projects a+a.shown .phone .device{animation-delay:.21s,-1.7s}
   .projects a.shown :is(.monitor,.shell)::after{
     background:
-      linear-gradient(113deg,transparent 43%,#ffffff30 49%,transparent 55%) 0 0 / 300% 100% no-repeat,
+      linear-gradient(113deg,transparent 42%,#ffffff26 49%,transparent 57%) 0 0 / 300% 100% no-repeat,
       linear-gradient(116deg,#fff2,transparent 27%,transparent 66%,#ffffff0d);
-    animation:reflection 1.25s ease-in-out .12s backwards;
+    animation:reflection 1.35s ease-in-out .12s backwards;
+    transition:background-position .9s;
   }
-  .projects a.shown .shell::after{animation-delay:.4s}
+  .projects a.shown .shell::after{animation-delay:.4s;transition-delay:.12s}
+  html[data-motion=on] .projects a.shown:is(:hover,:focus-visible) :is(.monitor,.shell)::after{
+    background-position:100% 0,0 0;
+  }
+  .projects[data-view=mobile] .display .device,.projects[data-view=desktop] .phone .device{--loop:paused}
   .shown:focus-within{animation:none}
   dialog[open],details[open]>:not(summary){animation:arrive .25s ease-out}
 
@@ -451,7 +463,15 @@ html[data-motion=off] .motion-toggle path:first-child{display:none}
 }
 @keyframes arrive{from{transform:translateY(18px);opacity:0}}
 @keyframes grow{from{transform:scaleX(0)}}
-@keyframes slide-in{from{translate:9% 4%}}
+@keyframes slide-in{from{rotate:y var(--entry);translate:0 6cqw -22cqw}}
+@keyframes monitor-turn{
+  0%,100%{transform:translate3d(0,0,0) rotateY(4deg) rotateX(-.7deg)}
+  50%{transform:translate3d(0,-.85cqw,1.2cqw) rotateY(-6deg) rotateX(1deg)}
+}
+@keyframes phone-lift{
+  0%,100%{transform:translate3d(0,0,0) rotateY(-6deg) rotateZ(1deg)}
+  50%{transform:translate3d(-.7cqw,-2.9cqw,2.2cqw) rotateY(8deg) rotateZ(-1.5deg)}
+}
 @keyframes reflection{from{background-position:100% 0,0 0}}
 @keyframes map-in{from{opacity:0;transform:translateY(6%) scale(.92)}}
 @keyframes land{
@@ -561,7 +581,6 @@ html[data-motion=off] .motion-toggle path:first-child{display:none}
   .reports a{grid-template-columns:1fr 24px;gap:4px}
   .reports a span{grid-row:2}
   .reports a svg{grid-column:2;grid-row:1/3}
-  .shot{border-radius:15px}
   .project-name{margin-top:16px}
   .projects{gap:38px}
   .services summary{gap:12px;font-size:1.13rem}
@@ -694,8 +713,6 @@ em{background-image:linear-gradient(110deg,#dbceff,#b395ff 48%,#a482ff)}
 .next-step h3{font-size:clamp(1.45rem,2.05vw,2rem);line-height:1.15}
 .next-step p{margin-top:10px;color:#d4cce7}
 .next-step .btn{flex-shrink:0}
-.projects .shot{transition:box-shadow .3s,aspect-ratio var(--glide)}
-.projects a:is(:hover,:focus-visible) .shot{box-shadow:0 0 0 2px #d9c9ff85,0 8px 40px #9475ff36}
 .projects p{max-width:48ch;font-size:1rem}
 .process{margin-top:40px;max-width:405px}
 .process h3{font:700 1.08rem/1.4 Manrope,sans-serif;letter-spacing:-.02em}
