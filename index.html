@@ -25,8 +25,8 @@
   <link rel="icon" type="image/svg+xml" href="assets/monogram.svg">
   <link rel="preload" href="assets/fonts/syne.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=mesa-2">
-  <script src="app.js?v=mesa-2" defer></script>
+  <link rel="stylesheet" href="styles.css?v=mesa-3">
+  <script src="app.js?v=mesa-3" defer></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -43,6 +43,40 @@
     <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></symbol>
     <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
     <symbol id="phone" viewBox="0 0 24 24"><path d="M7.8 3 10 8l-2.6 2.3q1.6 4.1 6.3 6.3L16 14l5 2.2v3q0 2-2.3 2C10 21 3 14 2.8 5.3Q2.8 3 5 3Z"/></symbol>
+    <defs>
+      <linearGradient id="elevation" gradientUnits="userSpaceOnUse" x1="-24" y1="0" x2="798" y2="0">
+        <stop stop-color="#8b79ff" stop-opacity="0"/>
+        <stop offset=".26" stop-color="#8275fd" stop-opacity=".48"/>
+        <stop offset=".56" stop-color="#ad8bff" stop-opacity=".18"/>
+        <stop offset=".82" stop-color="#b39aff" stop-opacity=".58"/>
+        <stop offset="1" stop-color="#768aff" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="trail-fade" gradientUnits="userSpaceOnUse" x1="-16" x2="800">
+        <stop stop-color="#b1a2ff" stop-opacity="0"/>
+        <stop offset=".19" stop-color="#c6b9ff"/>
+        <stop offset=".78" stop-color="#c0baff"/>
+        <stop offset="1" stop-color="#998dff" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <g id="elevation-lines" fill="none" stroke="url(#elevation)">
+      <path d="M-205 497C52 470 -32 100 169 117 316 129 287 321 449 292 604 264 535 23 837 75"/>
+      <path d="M-205 505C57 477 -32 115 169 127 315 136 286 326 452 295 608 266 543 39 837 86"/>
+      <path d="M-205 513C62 484 -32 129 170 137 313 143 284 331 454 298 612 268 550 55 837 97"/>
+      <path id="slope-3" pathLength="100" d="M-205 520C68 491 -32 144 170 147 312 151 283 336 457 301 616 270 558 71 837 109"/>
+      <path d="M-205 528C73 498 -32 159 170 157 310 158 281 340 460 304 620 272 566 88 837 120"/>
+      <path d="M-205 536C78 505 -33 173 171 167 309 165 280 345 463 307 623 273 573 104 837 131"/>
+      <path d="M-205 544C83 512 -33 188 171 177 308 172 278 350 466 310 627 275 581 120 837 142"/>
+      <path d="M-205 552C88 519 -33 203 171 187 306 179 277 355 468 313 631 277 588 136 837 153"/>
+      <path d="M-205 560C94 526 -33 218 172 197 305 186 276 360 471 316 635 279 596 152 837 164"/>
+      <path d="M-205 567C99 532 -33 232 172 207 304 194 274 365 474 318 639 281 604 168 837 176"/>
+      <path d="M-205 575C104 539 -33 247 172 217 302 201 273 370 476 321 643 283 611 184 837 187"/>
+      <path d="M-205 583C109 546 -33 262 172 227 301 208 271 375 479 324 647 285 619 200 837 198"/>
+      <path id="slope-12" pathLength="100" d="M-205 591C114 553 -34 276 173 237 300 215 270 380 482 327 650 286 626 216 837 209"/>
+      <path d="M-205 599C119 560 -34 291 173 247 298 222 268 384 485 330 654 288 634 233 837 220"/>
+      <path d="M-205 606C125 567 -34 306 173 257 297 230 267 389 488 333 658 290 642 249 837 232"/>
+      <path d="M-205 614C130 574 -34 320 174 267 295 237 265 394 490 336 662 292 649 265 837 243"/>
+      <path d="M-205 622C135 581 -34 335 174 277 294 244 264 399 493 339 666 294 657 281 837 254"/>
+    </g>
   </svg>
   <a href="#main" class="skip">Skip to content</a>
   <header class="site-header">
@@ -67,7 +101,11 @@
             <span class="avatar"><img src="assets/about-seaside.jpg" alt="Kristian Mesa" width="1600" height="1200"></span>
             <span>Hi, I’m Kristian Mesa</span>
           </div>
-          <h1>I help local<br>businesses get<br><em>found &amp; booked.</em></h1>
+          <h1>
+            <span>I help local</span>
+            <span>businesses get</span>
+            <span><em>found &amp; booked.</em></span>
+          </h1>
           <p>I’m a local SEO specialist and web developer helping service businesses in the US and Canada turn Google searches into calls and bookings.</p>
           <div class="actions">
             <a class="btn primary" href="#work">View my work <svg aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -76,16 +114,33 @@
         </div>
         <div class="visual" aria-hidden="true">
           <div class="grid"></div>
+          <svg class="terrain" viewBox="-160 -80 960 800">
+            <use href="#elevation-lines"/>
+          </svg>
+          <svg class="terrain trails" viewBox="-160 -80 960 800">
+            <use href="#slope-3"/>
+            <use href="#slope-12"/>
+          </svg>
           <div class="scene">
             <img class="city" src="assets/map.webp" width="1280" height="1280" fetchpriority="high" alt="">
-            <svg class="route" viewBox="0 0 640 640">
+            <svg class="route" viewBox="64 376 512 96">
               <path pathLength="100" d="M89 428 131 445 Q139 448 145 443 L191 409 Q197 405 205 408 L233 419 Q241 422 249 419 L294 405 Q301 403 307 406 L326 413"/>
               <path pathLength="100" d="M532 404 501 427 Q495 432 487 429 L436 409 Q428 406 422 410 L392 432 Q386 436 377 434 L320 418"/>
             </svg>
             <div class="beacon"></div>
+            <div class="ripples"></div>
             <div class="float"><img src="assets/pin.webp" width="1280" height="1280" fetchpriority="high" alt=""></div>
             <svg class="stars" viewBox="0 0 640 640" fill="currentColor">
-              <defs><path id="shine" d="M0-15C1-3 3-1 15 0 3 1 1 3 0 15-1 3-3 1-15 0-3-1-1-3 0-15Z"/></defs>
+              <defs>
+                <radialGradient id="starlight">
+                  <stop stop-color="#aa8aff" stop-opacity=".58"/>
+                  <stop offset="1" stop-color="#9672ff" stop-opacity="0"/>
+                </radialGradient>
+                <g id="shine">
+                  <circle r="21" fill="url(#starlight)"/>
+                  <path d="M0-15C1-3 3-1 15 0 3 1 1 3 0 15-1 3-3 1-15 0-3-1-1-3 0-15Z"/>
+                </g>
+              </defs>
               <use href="#shine" transform="translate(142 204) scale(.85)"/>
               <use href="#shine" transform="translate(519 115) scale(.55)"/>
               <use href="#shine" transform="translate(570 273) scale(1.2)"/>
@@ -95,6 +150,9 @@
             </svg>
           </div>
         </div>
+        <button class="motion-toggle" type="button" aria-label="Pause background motion" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/><path d="M7 4.5 19 12 7 19.5Z"/></svg>
+        </button>
       </div>
     </div>
     <div class="wrap stats" role="group" aria-label="Client highlights">
@@ -293,6 +351,9 @@
     </section>
 
     <section id="contact" class="contact">
+      <svg class="terrain" viewBox="-160 -80 960 800" aria-hidden="true">
+        <use href="#elevation-lines"/>
+      </svg>
       <div class="wrap section contact-layout">
         <div>
           <p class="label">Contact</p>

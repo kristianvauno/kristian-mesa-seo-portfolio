@@ -22,8 +22,8 @@ button{padding:0;border:0;background:none}
 button,a,summary{-webkit-tap-highlight-color:transparent}
 img,svg{display:block}
 img{max-width:100%;height:auto}
-svg:not(.stars,.route){width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.symbols{display:none}
+svg:not(.stars,.route,.terrain){width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.symbols{position:absolute;width:0!important;height:0!important;overflow:hidden}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid #d3c7ff;outline-offset:5px}
 ::selection{background:#6c44e5;color:white}
@@ -87,8 +87,8 @@ h1{font-size:clamp(3rem,5.34vw,4.78rem);line-height:1.015;letter-spacing:-.048em
 .city{filter:drop-shadow(0 14px 22px #5221de30)}
 .float img{filter:drop-shadow(0 0 18px #8750ff47)}
 .beacon{inset:60% 39% 29%;border-radius:50%;background:radial-gradient(closest-side,#efe9ffab,#c198ff6b 35%,transparent);mix-blend-mode:screen}
-.route{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-dasharray:4 110;stroke-dashoffset:8;filter:drop-shadow(0 0 3px white) drop-shadow(0 0 6px #bf7aff)}
-.stars{width:100%;height:100%;color:#cdc2ff;filter:drop-shadow(0 0 8px #a786fb)}
+.route{position:absolute;left:10%;top:58.75%;width:80%;height:15%;fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-dasharray:4 110;stroke-dashoffset:8;filter:drop-shadow(0 0 4px #b469ff)}
+.stars{width:100%;height:100%;color:#ded5ff}
 /* Results strip */
 .stats{border-block:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr 1.07fr 1.22fr;padding-block:30px}
 .stats a{padding-inline:clamp(14px,3.25vw,48px) 0;display:flex;align-items:center;gap:clamp(12px,1.4vw,22px);line-height:1.45;color:var(--muted);font-size:clamp(.74rem,1vw,.9rem)}
@@ -359,25 +359,130 @@ caption{color:var(--accent);margin-bottom:12px}
 th,td{padding:9px 5px;border-bottom:1px solid var(--line)}
 th{font-weight:650}
 td{font-variant-numeric:tabular-nums;color:#d0c5ff}
-/* Motion */
-@media(prefers-reduced-motion:no-preference){
-  html{scroll-behavior:smooth}
-  .route path{animation:trace 6s ease-in-out infinite}
-  .float{animation:hovering 6s ease-in-out infinite}
-  .beacon{animation:pulse 3s ease-in-out infinite}
-  .stars use:nth-child(even){animation:pulse 4.5s ease-in-out infinite reverse}
-  .stars use:nth-child(odd){animation:pulse 5.2s ease-in-out infinite}
-  .intro{animation:arrive .68s ease-out}
-  .case.shown .row span{animation:grow .84s cubic-bezier(.2,.7,.18,1)}
-  .case.shown .row:nth-child(2) span{animation-delay:.08s;animation-fill-mode:backwards}
-  dialog[open],details[open]>:not(summary){animation:arrive .25s ease-out}
+/* Contours share the hero's map coordinates. Only the two highlighted paths trace. */
+h1 span{display:block}
+.terrain{position:absolute;pointer-events:none;fill:none}
+.visual .terrain{
+  width:150%;height:125%;top:-12.5%;left:-25%;
 }
-@keyframes trace{0%,20%{stroke-dashoffset:8}68%,100%{stroke-dashoffset:-104}}
-@keyframes hovering{0%,100%{transform:translateY(-1%)}50%{transform:translateY(1.2%)}}
-@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
-@keyframes arrive{from{transform:translateY(12px);opacity:.2}to{transform:translateY(0);opacity:1}}
-@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+.terrain:not(.trails)>use{opacity:.58}
+.trails{
+  stroke:url(#trail-fade);stroke-width:2.25;stroke-linecap:round;
+  stroke-dasharray:4 1 .2 110;stroke-dashoffset:10;
+}
+.contact{position:relative;overflow:clip;isolation:isolate}
+.contact .terrain{
+  z-index:-1;left:-17%;bottom:-42%;width:max(80%,800px);
+  opacity:.48;rotate:16deg;
+  mask-image:linear-gradient(90deg,#000,transparent 80%);
+}
+.ripples{position:absolute;inset:57% 33% 26%;pointer-events:none}
+.motion-toggle{
+  position:absolute;right:0;bottom:20px;z-index:1;
+  width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+  color:#d1c7f8;background:#161023aa;border:1px solid #c7b4ff47;
+  transition:color .25s,border-color .25s,background .25s;
+}
+.motion-toggle:hover{background:#291c45;color:#fff;border-color:#b398ff}
+.motion-toggle svg{width:17px;height:17px}
+.motion-toggle path:first-child{stroke-width:3.2}
+html[data-motion=on] .motion-toggle path:last-child,
+html[data-motion=off] .motion-toggle path:first-child{display:none}
+@media(max-width:760px){
+  .motion-toggle{bottom:12px}
+  .terrain:not(.trails)>use{opacity:.72}
+  .contact .terrain{left:-40%;top:10%;bottom:auto;opacity:.35}
+}
+
+/* Finite entrances keep all content visible if scripting is unavailable. */
+@media(prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth;--ease:cubic-bezier(.19,.78,.22,1)}
+  .header-inner{animation:header-in .55s var(--ease) backwards}
+  .hello,.intro p,.actions,.stats a{animation:arrive .7s var(--ease) backwards}
+  h1 span{animation:headline .78s var(--ease) .07s backwards}
+  h1 span:nth-child(2){animation-delay:.15s}
+  h1 span:last-child{animation-delay:.23s}
+  .intro p{animation-delay:.33s}
+  .actions{animation-delay:.42s}
+  .stats a{animation-delay:.55s}
+  .stats a:nth-child(2){animation-delay:.62s}
+  .stats a:nth-child(3){animation-delay:.69s}
+  .stats a:nth-child(4){animation-delay:.76s}
+  .actions:focus-within,.stats a:focus{animation:none}
+
+  .visual{animation:map-in .92s var(--ease) backwards}
+  .float img{animation:land 1.08s .15s backwards}
+  .stars{animation:arrive .8s var(--ease) .54s backwards,twinkle 4.6s ease-in-out 1.34s infinite var(--loop,paused)}
+  .shown{animation:arrive .68s var(--ease) backwards}
+  .shown .label::before{transform-origin:left;animation:grow .72s var(--ease) backwards}
+  .case.shown .row span{animation:grow .85s var(--ease) .13s backwards}
+  .case.shown .row:nth-child(2) span{animation-delay:.23s}
+  .projects a.shown .phone{animation:slide-in .85s var(--ease) .06s backwards}
+  .projects a.shown :is(.monitor,.shell)::after{
+    background:
+      linear-gradient(113deg,transparent 43%,#ffffff30 49%,transparent 55%) 0 0 / 300% 100% no-repeat,
+      linear-gradient(116deg,#fff2,transparent 27%,transparent 66%,#ffffff0d);
+    animation:reflection 1.25s ease-in-out .12s backwards;
+  }
+  .projects a.shown .shell::after{animation-delay:.4s}
+  .shown:focus-within{animation:none}
+  dialog[open],details[open]>:not(summary){animation:arrive .25s ease-out}
+
+  /* Pause the continuous effects as a group, including offscreen sections. */
+  html[data-motion=on]{--loop:running}
+  .offscreen{--loop:paused}
+  .terrain{animation:drift 14s ease-in-out infinite alternate var(--loop,paused)}
+  .contact .terrain{animation-direction:alternate-reverse}
+  .trails use{animation:follow 9s linear -2.5s infinite var(--loop,paused)}
+  .trails use+use{animation-duration:12s;animation-delay:-1.3s;animation-direction:reverse}
+  .visual::before{animation:light 8s ease-in-out infinite alternate var(--loop,paused)}
+  .route path{animation:trace 5.4s ease-in-out .79s infinite var(--loop,paused)}
+  .float{animation:hovering 5.4s ease-in-out 1.23s infinite var(--loop,paused)}
+  .beacon{animation:pulse 2.7s ease-in-out infinite var(--loop,paused)}
+  .ripples::before,.ripples::after{
+    content:"";position:absolute;inset:0;border:2px solid #e2dcff;
+    border-radius:50%;box-shadow:0 0 11px #ad71ff,inset 0 0 10px #a868ff;
+    opacity:0;animation:radiate 5.4s ease-out .79s infinite var(--loop,paused);
+  }
+  .ripples::after{animation-delay:1.12s}
+}
+@keyframes header-in{from{transform:translateY(-9px);opacity:.38}}
+@keyframes headline{
+  from{clip-path:inset(-8% -5% 100%);transform:translateY(.64em);opacity:.15}
+  to{clip-path:inset(-8% -5% -25%);transform:none;opacity:1}
+}
+@keyframes arrive{from{transform:translateY(18px);opacity:0}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes slide-in{from{translate:9% 4%}}
+@keyframes reflection{from{background-position:100% 0,0 0}}
+@keyframes map-in{from{opacity:0;transform:translateY(6%) scale(.92)}}
+@keyframes land{
+  0%{transform:translateY(-24%);opacity:0;animation-timing-function:cubic-bezier(.3,0,.6,1)}
+  60%{transform:translateY(3.8%);opacity:1;animation-timing-function:ease-out}
+  82%{transform:translateY(-1.1%);animation-timing-function:ease-in-out}
+  100%{transform:none}
+}
+@keyframes hovering{50%{transform:translateY(-2.4%)}}
+@keyframes trace{0%,62%{stroke-dashoffset:8}100%{stroke-dashoffset:-104}}
+@keyframes radiate{
+  0%{opacity:.92;transform:scale(.17)}
+  36%,100%{opacity:0;transform:scale(1.31)}
+}
+@keyframes twinkle{50%{opacity:.46}}
+@keyframes pulse{0%,100%{opacity:.46}50%{opacity:1}}
+@keyframes follow{from{stroke-dashoffset:9}to{stroke-dashoffset:-106}}
+@keyframes drift{
+  from{transform:translate(-2%,-4%) rotate(-4deg)}
+  to{transform:translate(3%,5%) rotate(4deg)}
+}
+@keyframes light{
+  from{transform:translate(-8%,4%) scale(.88);opacity:.7}
+  to{transform:translate(8%,-4%) scale(1.12);opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+  .motion-toggle{display:none}
+  *,*::before,*::after{transition:none!important}
+}
 @media(max-width:1130px){
   .wrap{width:90%}
   .hero-layout{grid-template-columns:54% 46%;min-height:540px}

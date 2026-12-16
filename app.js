@@ -100,26 +100,58 @@ function resetScene() {
   scene.style.removeProperty('--yaw');
   scene.style.removeProperty('--tilt');
 }
+
+// The visitor can stop looping motion independently of the system setting.
+const page = document.documentElement;
+const motionButton = document.querySelector('.motion-toggle');
+const motionKey = 'portfolio-motion';
 function updateMotion() {
-  if (motion.matches) hero.addEventListener('pointermove', tiltScene);
-  else {
+  const playing = page.dataset.motion === 'on';
+  const label = playing ? 'Pause background motion' : 'Play background motion';
+  motionButton.setAttribute('aria-label', label);
+  motionButton.title = label;
+  if (playing && motion.matches) {
+    hero.addEventListener('pointermove', tiltScene);
+  } else {
     hero.removeEventListener('pointermove', tiltScene);
     resetScene();
   }
 }
+
+try {
+  page.dataset.motion = localStorage.getItem(motionKey) === 'off' ? 'off' : 'on';
+} catch { page.dataset.motion = 'on'; }
+motionButton.hidden = false;
+motionButton.addEventListener('click', () => {
+  page.dataset.motion = page.dataset.motion === 'on' ? 'off' : 'on';
+  updateMotion();
+  try { localStorage.setItem(motionKey, page.dataset.motion); } catch { /* Session only. */ }
+});
 updateMotion();
 motion.addEventListener('change', updateMotion);
 hero.addEventListener('pointerleave', resetScene);
 
 if ('IntersectionObserver' in window) {
-  const grow = new IntersectionObserver(entries => {
+  const ambient = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      entry.target.classList.toggle('offscreen', !entry.isIntersecting);
+    }
+  });
+  ambient.observe(hero);
+  ambient.observe(document.querySelector('.contact'));
+
+  // Add one entrance on arrival. Nothing is hidden while waiting for the observer.
+  const entrance = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
       entry.target.classList.add('shown');
-      grow.unobserve(entry.target);
+      entrance.unobserve(entry.target);
     }
-  }, {threshold: .15});
-  grow.observe(document.getElementById('asphalt'));
+  }, {rootMargin: '0px 0px 12px'});
+  const sections = document.querySelectorAll(
+    '.heading, .case, .projects a, .service-layout > div, .photo, .bio, .tools, .contact-layout > *'
+  );
+  sections.forEach(section => entrance.observe(section));
 }
 
 // Both samples share a view, so visitors can compare them at the same size.
