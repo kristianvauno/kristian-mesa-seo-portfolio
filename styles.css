@@ -744,8 +744,6 @@ summary{padding-right:5px}
   display:flex;align-items:center;gap:8px;color:white;font-size:.92rem;font-weight:650;
 }
 .photo span svg{color:#dfd2ff}
-.aside-photo{display:flex;align-items:center;gap:18px;font-size:.93rem;margin-top:22px}
-.aside-photo img{flex:none;object-fit:cover;object-position:center 63%;width:86px;height:78px;border-radius:14px}
 .bio-links{display:flex;gap:16px 24px;flex-wrap:wrap}
 .contact{
   background:radial-gradient(ellipse at 12% 35%,#57289775,transparent 66%),
