@@ -21,7 +21,12 @@ if (empty($websiteUrl) || empty($targetLocation)) {
     exit;
 }
 
-$apiKey = getenv('PERPLEXITY_API_KEY') ?: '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';
+$apiKey = getenv('PERPLEXITY_API_KEY');
+if (!$apiKey) {
+    http_response_code(503);
+    echo json_encode(['error' => 'Audit service is not configured.']);
+    exit;
+}
 
 $prompt = "Perform a concise, real-time SEO & Local Search diagnostic audit for the domain \"$websiteUrl\" targeting potential customers in \"$targetLocation\". Return ONLY a valid JSON object with keys: score (number 60-95), onPageStatus, speedStatus, geoStatus, techStatus, recommendation (HTML bullet points for Kristian Mesa).";
 

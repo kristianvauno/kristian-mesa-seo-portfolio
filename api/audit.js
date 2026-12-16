@@ -1,5 +1,5 @@
 // Perplexity API Integration for Vercel / Netlify / Node.js Serverless Functions
-const API_KEY = process.env.PERPLEXITY_API_KEY || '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';
+const API_KEY = process.env.PERPLEXITY_API_KEY;
 
 export default async function handler(req, res) {
     if (req.method !== 'POST') {
@@ -10,6 +10,10 @@ export default async function handler(req, res) {
 
     if (!websiteUrl || !targetLocation) {
         return res.status(400).json({ error: 'Website URL and Target Location are required.' });
+    }
+
+    if (!API_KEY) {
+        return res.status(503).json({ error: 'Audit service is not configured.' });
     }
 
     try {
