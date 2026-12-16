@@ -50,7 +50,7 @@ addEventListener('resize', highlightSection);
 highlightSection();
 
 // Continue to support bookmarked sections from the previous portfolio.
-const aliases = {language:'work', why:'services', process:'services', offer:'services', faq:'contact', experience:'about'};
+const aliases = {language:'work', why:'services', offer:'services', faq:'contact', experience:'about'};
 function resolveLink() {
   const id = location.hash.slice(1);
   if (id === 'agency') agency.open = true;
@@ -88,17 +88,35 @@ report.addEventListener('click', event => {
   if (event.target === report) report.close();
 });
 
+report.querySelector('a[href="#contact"]').addEventListener('click', () => report.close());
+
+// Carry the visitor’s choice into the form without changing anything on submit.
+const service = document.querySelector('.form [name="subject"]');
+document.querySelectorAll('[data-service]').forEach(link => {
+  link.addEventListener('click', () => { service.value = link.dataset.service; });
+});
+
 const hero = document.querySelector('.hero');
 const scene = document.querySelector('.scene');
 const motion = matchMedia('(prefers-reduced-motion: no-preference) and (pointer: fine)');
 function tiltScene(event) {
   const rect = hero.getBoundingClientRect();
-  scene.style.setProperty('--yaw', (event.clientX / rect.width - .5) * 9 + 'deg');
-  scene.style.setProperty('--tilt', (.5 - (event.clientY - rect.top) / rect.height) * 7 + 'deg');
+  const x = (event.clientX - rect.left) / rect.width - .5;
+  const y = (event.clientY - rect.top) / rect.height - .5;
+  scene.style.setProperty('--yaw', x * 9 + 'deg');
+  scene.style.setProperty('--tilt', -y * 7 + 'deg');
+  scene.style.setProperty('--front-x', x * 15 + 'px');
+  scene.style.setProperty('--front-y', y * 10 + 'px');
+  hero.style.setProperty('--back-x', -x * 26 + 'px');
+  hero.style.setProperty('--back-y', -y * 17 + 'px');
 }
 function resetScene() {
   scene.style.removeProperty('--yaw');
   scene.style.removeProperty('--tilt');
+  scene.style.removeProperty('--front-x');
+  scene.style.removeProperty('--front-y');
+  hero.style.removeProperty('--back-x');
+  hero.style.removeProperty('--back-y');
 }
 
 // The visitor can stop looping motion independently of the system setting.
@@ -138,7 +156,7 @@ if ('IntersectionObserver' in window) {
     }
   });
   ambient.observe(hero);
-  ambient.observe(document.querySelector('.contact'));
+  document.querySelectorAll('main > section').forEach(section => ambient.observe(section));
 
   // Add one entrance on arrival. Nothing is hidden while waiting for the observer.
   const entrance = new IntersectionObserver(entries => {
@@ -149,7 +167,7 @@ if ('IntersectionObserver' in window) {
     }
   }, {rootMargin: '0px 0px 12px'});
   const sections = document.querySelectorAll(
-    '.heading, .case, .projects a, .service-layout > div, .photo, .bio, .tools, .contact-layout > *'
+    '.heading, .case, .next-step, .projects a, .service-layout > div, .photo, .bio, .tools, .contact-layout > *'
   );
   sections.forEach(section => entrance.observe(section));
 }

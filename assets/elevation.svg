@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 680 2140" width="680" height="2140" fill="none">
+  <defs>
+    <!-- Map contours fade towards the reading column. -->
+    <linearGradient id="fade">
+      <stop stop-color="white"/>
+      <stop offset=".08" stop-color="white" stop-opacity=".88"/>
+      <stop offset=".24" stop-color="white" stop-opacity=".46"/>
+      <stop offset=".63" stop-color="white" stop-opacity=".045"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="vertical" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".095" stop-color="white"/>
+      <stop offset=".91" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="seam" maskUnits="userSpaceOnUse" x="0" y="0" width="680" height="2140">
+      <path d="M0 0H680V2140H0Z" fill="url(#vertical)"/>
+    </mask>
+    <mask id="edge"><path d="M0 0H680V2140H0Z" fill="url(#fade)"/></mask>
+    <radialGradient id="halo">
+      <stop stop-color="#7a58fe" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#6a43ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sky">
+      <stop stop-color="#4266f5" stop-opacity=".29"/>
+      <stop offset="1" stop-color="#3049da" stop-opacity="0"/>
+    </radialGradient>
+    <g id="point">
+      <circle r="36" fill="url(#halo)"/><circle r="17" stroke="#a787ff" opacity=".23"/>
+      <circle r="9" stroke="#c0aaff" opacity=".48"/><circle r="3.5" fill="#ddcaff"/>
+    </g>
+    <path id="pass" d="M-243 19C-138 96-20 29 12 155S-20 344 106 411 201 510 109 594 47 856-108 794-319 919-349 755"/>
+    <path id="rise" d="M-360 60C-116 95-127-75 29 54S250 28 343 206 226 451 180 521 225 732 72 800-290 792-421 975"/>
+    <g id="rim" stroke="#a792ff" stroke-width=".95">
+      <use xlink:href="#pass"/><use xlink:href="#pass" x="17" y="-9"/>
+      <use xlink:href="#pass" x="34" y="-18"/><use xlink:href="#pass" x="51" y="-27"/>
+    </g>
+    <g id="ridge" stroke="#8e95f7" stroke-width="1">
+      <use xlink:href="#rise"/><use xlink:href="#rise" transform="scale(.965)"/>
+      <use xlink:href="#rise" transform="scale(.93)"/><use xlink:href="#rise" transform="scale(.895)"/>
+    </g>
+    <path id="cross" d="M0-5v10m-5-5H5" stroke="#c6b5ff" stroke-width="1.25"/>
+  </defs>
+  <g mask="url(#seam)"><g mask="url(#edge)">
+    <ellipse cy="440" rx="650" ry="435" fill="url(#halo)"/>
+    <ellipse cy="1500" rx="610" ry="580" fill="url(#sky)"/>
+    <g transform="translate(-78 164)" opacity=".28">
+      <use xlink:href="#rim"/><use xlink:href="#rim" x="68" y="-36"/>
+      <use xlink:href="#rim" x="136" y="-72"/><use xlink:href="#rim" x="204" y="-108"/>
+      <use xlink:href="#rim" x="272" y="-144"/><use xlink:href="#rim" x="340" y="-180"/>
+    </g>
+    <g opacity=".25" transform="translate(-72 1340) rotate(-15)">
+      <use xlink:href="#ridge" transform="scale(1.25)"/>
+      <use xlink:href="#ridge" transform="scale(1.075)"/>
+      <use xlink:href="#ridge" transform="scale(.925)"/>
+      <use xlink:href="#ridge" transform="scale(.795)"/>
+      <use xlink:href="#ridge" transform="scale(.684)"/>
+      <use xlink:href="#ridge" transform="scale(.588)"/>
+      <use xlink:href="#ridge" transform="scale(.506)"/>
+      <use xlink:href="#ridge" transform="scale(.435)"/>
+    </g>
+    <path d="M-10 179Q68 240 68 314C68 421 296 456 344 544S514 676 735 548M-6 970Q64 1041 64 1144C64 1314 263 1356 225 1537S81 1733 81 1855Q82 1900-19 1980" stroke="#b4a0ff" stroke-dasharray="2 8" stroke-linecap="round" stroke-width="1.6" opacity=".62"/>
+    <use xlink:href="#point" x="68" y="314"/><use xlink:href="#point" x="344" y="544"/>
+    <use xlink:href="#point" x="64" y="1144"/><use xlink:href="#point" x="81" y="1855"/>
+    <g opacity=".5">
+      <use xlink:href="#cross" x="212" y="200"/><use xlink:href="#cross" x="52" y="714"/>
+      <use xlink:href="#cross" x="139" y="1284"/><use xlink:href="#cross" x="41" y="1582"/>
+      <use xlink:href="#cross" x="294" y="2035"/>
+    </g>
+  </g></g>
+</svg>
