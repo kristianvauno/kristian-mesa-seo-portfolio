@@ -137,10 +137,156 @@ dd{font:680 clamp(1.9rem,3.4vw,3.3rem)/1.2 var(--display);color:#bdceff;letter-s
 .reports span{font-size:.9rem;color:var(--muted)}
 .reports svg,.project-name svg{color:var(--accent)}
 .summary{max-width:625px;margin-top:16px;font-size:1.07rem}
-.shot{border:1px solid var(--line);border-radius:20px;padding:6%;background:linear-gradient(140deg,#d1bbe9,#614393);perspective:1100px}
-.projects a+a .shot{background:linear-gradient(125deg,#ada5f0,#394263)}
-.shot img{width:100%;border-radius:9px;box-shadow:0 14px 38px #150f3640;transition:transform .5s}
-.projects a:hover img{transform:scale(1.035) rotateX(3deg)}
+/* Project viewer. Each stage is a local coordinate system for the two devices. */
+.views{display:flex;gap:3px;padding:5px;border-radius:99px;background:#14131f;border:1px solid var(--line)}
+.views button{display:flex;align-items:center;justify-content:center;gap:8px;color:#c3c0d5;border-radius:99px;padding:10px 17px;font-size:.88rem;font-weight:700;line-height:1.5;transition:background .2s,color .2s}
+.views button:hover{color:white;background:#ffffff0c}
+.views button[aria-pressed=true]{color:#140d25;background:#b69cff}
+.views button svg{stroke-width:1.65}
+.shot{
+  --light:#dbcaff;
+  --mid:#9380d5;
+  --rim:#50418b;
+  --shade:#21143d;
+  --glide:.6s cubic-bezier(.22,.7,.24,1);
+  position:relative;
+  overflow:hidden;
+  container-type:inline-size;
+  transition:aspect-ratio var(--glide);
+  aspect-ratio:1.48;
+  border-radius:22px;
+  background:
+    radial-gradient(ellipse 70% 17% at 47% 91%,var(--light),transparent),
+    radial-gradient(ellipse 93% 60% at 30% 94%,var(--mid),transparent),
+    radial-gradient(ellipse 85% 108% at 16% 8%,var(--light),var(--mid) 55%,var(--rim) 100%);
+  box-shadow:inset 0 0 0 1px #ffffff26;
+}
+.projects a+a .shot{--light:#c4d6ff;--mid:#819ad0;--rim:#384573;--shade:#0d1737}
+.studio{
+  position:absolute;
+  inset:0;
+  perspective:170cqw;
+  perspective-origin:50% 31%;
+  isolation:isolate;
+}
+.studio::before,.studio::after{
+  content:"";
+  position:absolute;
+  background:radial-gradient(closest-side,var(--shade),transparent);
+  filter:blur(.8cqw);
+  transition:opacity .35s,transform var(--glide);
+}
+.studio::before{width:63%;left:9%;height:13%;bottom:5%;opacity:.66;transform:rotate(-3deg)}
+.studio::after{width:32%;right:34%;height:7%;bottom:3.8%;opacity:.86;transform:translateX(33cqw) rotate(5deg)}
+.display,.phone{
+  position:absolute;
+  transform-style:preserve-3d;
+  transition:transform var(--glide),opacity .34s;
+}
+.display{
+  width:74%;left:6.5%;top:11%;
+  transform:rotateY(17deg);
+}
+.monitor{
+  position:relative;
+  padding:1.48% 1.48% 2.4%;
+  border-radius:1.8cqw;
+  background:linear-gradient(116deg,#2b2a36,#0b0a12 33%,#15141b 85%,#302f36);
+  box-shadow:
+    inset 0 0 0 .14cqw #a9a6b1,
+    inset 0 0 0 .28cqw #151521,
+    -.18cqw .04cqw #696677,
+    -.4cqw .08cqw #34313e,
+    -.56cqw .12cqw #a09fb5,
+    -.7cqw .15cqw #565466,
+    -.77cqw .16cqw #302c43,
+    -.9cqw 1.5cqw 2.8cqw #140d323b;
+  transform:rotateX(-4deg);
+}
+.monitor img{width:100%;border-radius:.58cqw}
+.monitor::after,.shell::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  border-radius:inherit;
+  background:linear-gradient(116deg,#fff2,transparent 27%,transparent 66%,#ffffff0d);
+}
+.monitor::before{content:"";position:absolute;bottom:1.9%;width:.45cqw;height:.23cqw;right:3.3%;border-radius:1cqw;background:#e7e4ff}
+.stand,.base{position:absolute}
+.stand{
+  width:18%;left:41%;height:27%;bottom:-20%;
+  transform:translateZ(-1.8cqw) rotateX(-10deg);
+  background:linear-gradient(90deg,#737682,#c1c3ce 3%,#ffffff24 4%,transparent 93%,#605e6e 99%),
+             linear-gradient(180deg,#353444 22%,#888a9c 55%,#e5e5ed 90%,#989aa8);
+  box-shadow:-.48cqw 0 #5c596a;
+}
+.base{
+  width:37%;left:31.5%;top:120%;height:30%;
+  transform-origin:50% 0;
+  transform-style:preserve-3d;
+  transform:translateZ(-5cqw) rotateX(90deg);
+  background:linear-gradient(125deg,#aeaebe,#f2f2fc 85%,#c3c3d3);
+  border-radius:1.25cqw;
+  box-shadow:inset 0 0 .5cqw #fff;
+}
+.base::after{
+  content:"";position:absolute;
+  width:98%;height:.74cqw;top:98%;left:1%;
+  transform-origin:50% 0;
+  transform:rotateX(-90deg);
+  background:linear-gradient(90deg,#4d4c60,#c1c3d3 9%,#a2a1b0 86%,#514d65);
+  border-radius:.2cqw;
+}
+/* Render the phone near its solo size to keep text sharp during the zoom. */
+.phone{
+  width:42%;left:50%;top:50%;
+  transform:translate(-50%,-50%) translate(33cqw,6.9cqw) rotateY(-17deg) rotateX(-4deg) scale(.5);
+}
+.shell{
+  position:relative;
+  background:linear-gradient(#dddde7,#dddde7) center calc(100% - 1.1cqw)/30% .5cqw no-repeat,#09090f;
+  border:.48cqw solid #bbb9c8;
+  padding:11.5% 3.5% 7%;
+  border-radius:15% / 7%;
+  box-shadow:
+    inset 0 0 0 .32cqw #393941,
+    0 0 0 .24cqw #211f2d,
+    .48cqw .04cqw #888997,
+    .92cqw .06cqw #5a5968,
+    1.24cqw .08cqw #383849,
+    1.46cqw .08cqw #1a1b29,
+    -1.4cqw 2.2cqw 4cqw #110e2440;
+}
+.shell img{width:100%;border-radius:7.5% / 3.3%}
+.shell::before{
+  content:"";position:absolute;top:26%;right:-5.4%;height:13%;width:2.5%;
+  border-radius:2cqw;background:linear-gradient(90deg,#383949,#c3c4d5,#23212e);
+  box-shadow:0 .3cqw .3cqw #0008;
+}
+.lens,.lens::before{position:absolute;border-radius:4cqw}
+.lens{background:#24242f;width:19%;height:.68cqw;left:40.5%;top:2.4%}
+.lens::before{content:"";width:1.36cqw;height:1.36cqw;top:-.34cqw;right:-3.2cqw;background:radial-gradient(circle at 65% 35%,#968bdf,#202336 45%,#201d29 80%)}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .projects[data-view=both] a:hover .display{transform:rotateY(9deg) translateY(-1.4cqw)}
+  .projects[data-view=both] a:hover .phone{transform:translate(-50%,-50%) translate3d(33cqw,4.3cqw,3cqw) rotateY(-9deg) rotateX(0deg) scale(.5)}
+  .projects a:hover .studio::before,.projects a:hover .studio::after{opacity:.42}
+}
+.projects[data-view=desktop] .display{transform:translateX(10%) rotateY(5deg) scale(1.075)}
+.projects[data-view=desktop] .phone{transform:translate(-50%,-50%) translate(65cqw,6.9cqw) rotateY(-35deg) rotateX(-4deg) scale(.5);opacity:0}
+.projects[data-view=desktop] .studio::after,
+.projects[data-view=mobile] .studio::before{opacity:0}
+.projects[data-view=desktop] .studio::before{transform:translate(16%,16%)}
+.projects[data-view=mobile] .shot{aspect-ratio:1.08}
+.projects[data-view=mobile] .display{opacity:0;transform:translateX(-132%) rotateY(42deg)}
+.projects[data-view=mobile] .phone{transform:translate(-50%,-50%) translate(0,0) rotateY(-6deg) rotateX(0deg) scale(.9)}
+.projects[data-view=mobile] .studio::after{transform:translateY(24%) scaleX(1.6)}
+@media(max-width:900px){
+  .views{width:min(100%,370px);padding:4px;gap:2px}
+  .views button{flex:1;font-size:clamp(.75rem,3.5vw,.88rem);padding:11px 4px;gap:5px}
+  .projects[data-view=mobile] .shot{aspect-ratio:.85}
+  .projects[data-view=mobile] .phone{transform:translate(-50%,-50%) translate(0,0) rotateY(-6deg) rotateX(0deg) scale(1.14)}
+}
 .project-name{font-size:1.33rem;margin:23px 0 8px;gap:6px}
 .project-name h3{font-size:clamp(1.45rem,2.2vw,1.9rem)}
 .projects p{font-size:.93rem}
@@ -314,7 +460,7 @@ td{font-variant-numeric:tabular-nums;color:#d0c5ff}
   .reports a{grid-template-columns:1fr 24px;gap:4px}
   .reports a span{grid-row:2}
   .reports a svg{grid-column:2;grid-row:1/3}
-  .shot{padding:4%;border-radius:15px}
+  .shot{border-radius:15px}
   .project-name{margin-top:16px}
   .projects{gap:38px}
   .services summary{gap:12px;font-size:1.13rem}

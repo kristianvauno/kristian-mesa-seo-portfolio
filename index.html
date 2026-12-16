@@ -25,8 +25,8 @@
   <link rel="icon" type="image/svg+xml" href="assets/monogram.svg">
   <link rel="preload" href="assets/fonts/syne.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=mesa-1">
-  <script src="app.js?v=mesa-1" defer></script>
+  <link rel="stylesheet" href="styles.css?v=mesa-2">
+  <script src="app.js?v=mesa-2" defer></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -155,16 +155,66 @@
     </section>
     <section id="samples" class="wrap section">
       <p class="label">Web development</p>
-      <h2>Website projects<span>.</span></h2>
-      <p class="summary">Two concept builds for Hearthline Paving. One gives visitors room to explore, while the other takes them straight to a quote.</p>
-      <div class="projects">
+      <div class="heading">
+        <div>
+          <h2>Website projects<span>.</span></h2>
+          <p class="summary">Two concept builds for Hearthline Paving. One gives visitors room to explore, while the other takes them straight to a quote.</p>
+        </div>
+        <div class="views" role="group" aria-label="Project preview devices" hidden>
+          <button type="button" data-view="both" aria-pressed="true" aria-controls="project-previews">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 17H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h15a1 1 0 0 1 1 1v2M8 17v3m-3 0h6"/><rect x="14.5" y="9.5" width="7.5" height="12" rx="1.6"/></svg>
+            Both
+          </button>
+          <button type="button" data-view="desktop" aria-pressed="false" aria-controls="project-previews">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v3m-5 0h10"/></svg>
+            Desktop
+          </button>
+          <button type="button" data-view="mobile" aria-pressed="false" aria-controls="project-previews">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg>
+            Mobile
+          </button>
+        </div>
+      </div>
+      <div class="projects" id="project-previews" data-view="both">
         <a href="https://hearthline-kappa.vercel.app/" target="_blank" rel="noopener">
-          <div class="shot"><img src="assets/sample-business.jpg" alt="Hearthline homepage with paving services and a quote request" width="1424" height="805" loading="lazy"></div>
+          <div class="shot" aria-hidden="true">
+            <div class="studio">
+              <div class="display">
+                <div class="stand"></div>
+                <div class="base"></div>
+                <div class="monitor">
+                  <img src="assets/paving-desktop.webp" alt="" width="1440" height="810" loading="lazy">
+                </div>
+              </div>
+              <div class="phone">
+                <div class="shell">
+                  <div class="lens"></div>
+                  <img src="assets/paving-mobile.webp" alt="" width="390" height="805" loading="lazy">
+                </div>
+              </div>
+            </div>
+          </div>
           <div class="project-name"><h3>Hearthline Paving</h3><svg aria-hidden="true"><use href="#ne"/></svg></div>
           <p>Business website · Services and coverage area</p>
         </a>
         <a href="https://hearthline-kappa.vercel.app/boise-paving-quote/?v=c" target="_blank" rel="noopener">
-          <div class="shot"><img src="assets/sample-landing.jpg" alt="Boise driveway and parking lot paving quote page" width="1424" height="805" loading="lazy"></div>
+          <div class="shot" aria-hidden="true">
+            <div class="studio">
+              <div class="display">
+                <div class="stand"></div>
+                <div class="base"></div>
+                <div class="monitor">
+                  <img src="assets/boise-desktop.webp" alt="" width="1440" height="810" loading="lazy">
+                </div>
+              </div>
+              <div class="phone">
+                <div class="shell">
+                  <div class="lens"></div>
+                  <img src="assets/boise-mobile.webp" alt="" width="390" height="805" loading="lazy">
+                </div>
+              </div>
+            </div>
+          </div>
           <div class="project-name"><h3>Boise paving quote</h3><svg aria-hidden="true"><use href="#ne"/></svg></div>
           <p>Landing page · Single-city quote form</p>
         </a>

@@ -121,3 +121,16 @@ if ('IntersectionObserver' in window) {
   }, {threshold: .15});
   grow.observe(document.getElementById('asphalt'));
 }
+
+// Both samples share a view, so visitors can compare them at the same size.
+const views = document.querySelector('.views');
+const projects = document.getElementById('project-previews');
+views.hidden = false;
+views.addEventListener('click', event => {
+  const choice = event.target.closest('button[data-view]');
+  if (!choice) return;
+  projects.dataset.view = choice.dataset.view;
+  for (const button of views.querySelectorAll('button')) {
+    button.setAttribute('aria-pressed', String(button === choice));
+  }
+});
