@@ -99,27 +99,33 @@ const inquiryStatus = inquiryForm.querySelector('.form-status');
 inquiryForm.addEventListener('submit', async event => {
   event.preventDefault();
   if (submitButton.disabled) return;
-  const fields = Object.fromEntries(new FormData(inquiryForm));
+  for (const field of inquiryForm.querySelectorAll('[name="name"], textarea')) {
+    field.value = field.value.trim();
+  }
+  if (!inquiryForm.reportValidity() || inquiryForm.elements._honey.value) return;
+  const fields = new URLSearchParams(new FormData(inquiryForm));
+  const endpoint = new URL(inquiryForm.action);
+  endpoint.pathname = '/ajax' + endpoint.pathname;
+  fields.set('_url', location.origin + location.pathname);
   const controls = inquiryForm.querySelectorAll('label input, select, textarea, button');
   controls.forEach(control => { control.disabled = true; });
   buttonLabel.textContent = 'Sending…';
   inquiryStatus.removeAttribute('data-error');
   inquiryStatus.textContent = '';
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 32000);
+  const timer = setTimeout(() => controller.abort(), 45000);
   try {
-    const response = await fetch('/api/inquiry', {
+    const response = await fetch(endpoint, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(fields),
+      headers: { Accept: 'application/json' },
+      body: fields,
       signal: controller.signal
     });
-    if (response.status === 422) {
-      inquiryStatus.setAttribute('data-error', '');
-      inquiryStatus.textContent = 'Check your name, email address, service and message, then try again.';
-      return;
+    const result = await response.json();
+    if (!response.ok || (result.success !== true && result.success !== 'true') ||
+        /activat|confirm your email/i.test(result.message || '')) {
+      throw new Error('Unconfirmed inquiry');
     }
-    if (!response.ok || (await response.json()).sent !== true) throw new Error('Unconfirmed inquiry');
     inquiryForm.reset();
     inquiryStatus.textContent = 'Thanks! Your inquiry was sent. I’ll reply by email.';
   } catch {

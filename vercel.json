@@ -3,10 +3,6 @@
   "cleanUrls": true,
   "routes": [
     {
-      "src": "/api/inquiry",
-      "dest": "/api/inquiry.js"
-    },
-    {
       "src": "/api/audit",
       "dest": "/api/audit.js"
     },
