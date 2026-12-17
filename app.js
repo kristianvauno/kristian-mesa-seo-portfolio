@@ -96,6 +96,10 @@ const submitButton = inquiryForm.querySelector('button');
 const buttonLabel = submitButton.querySelector('span');
 const inquiryStatus = inquiryForm.querySelector('.form-status');
 
+inquiryForm.addEventListener('input', () => {
+  if (!submitButton.disabled) inquiryStatus.replaceChildren();
+});
+
 inquiryForm.addEventListener('submit', async event => {
   event.preventDefault();
   if (submitButton.disabled) return;
@@ -113,7 +117,10 @@ inquiryForm.addEventListener('submit', async event => {
   inquiryStatus.removeAttribute('data-error');
   inquiryStatus.textContent = '';
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 45000);
+  const reminder = setTimeout(() => {
+    inquiryStatus.textContent = 'Still waiting for confirmation. Please keep this page open and avoid sending a second copy.';
+  }, 8000);
+  const timer = setTimeout(() => controller.abort(), 65000);
   try {
     const response = await fetch(endpoint, {
       method: 'POST',
@@ -131,10 +138,14 @@ inquiryForm.addEventListener('submit', async event => {
   } catch {
     inquiryStatus.setAttribute('data-error', '');
     const link = document.createElement('a');
-    link.href = document.querySelector('#contact a[href^="mailto:"]').href;
-    link.textContent = 'email me directly';
-    inquiryStatus.replaceChildren('I couldn’t confirm your inquiry was sent. Your message is still here. Please try again or ', link, '.');
+    const address = document.querySelector('#contact a[href^="mailto:"]').href;
+    const subject = 'Portfolio inquiry — ' + fields.get('subject');
+    const body = [fields.get('name'), fields.get('email'), '', fields.get('message')].join('\r\n');
+    link.href = address + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    link.textContent = 'Open an email draft';
+    inquiryStatus.replaceChildren('Delivery is unconfirmed. Your inquiry may already have arrived. Your message is still here. ', link, '.');
   } finally {
+    clearTimeout(reminder);
     clearTimeout(timer);
     controls.forEach(control => { control.disabled = false; });
     buttonLabel.textContent = 'Send my inquiry';
