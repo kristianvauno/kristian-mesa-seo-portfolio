@@ -41,19 +41,23 @@ module.exports = async function inquiry(req, res) {
       },
       body: JSON.stringify({
         name, email, subject, message,
+        _url: portfolio + '/',
         _subject: 'New inquiry from Kristian Mesa portfolio — ' + subject,
         _captcha: 'false',
         _template: 'table'
       }),
       signal: AbortSignal.timeout(25000)
     });
+    // Report delivery failures without returning the provider's response or visitor data.
+    if (!response.ok) return res.status(502).json({ sent: false, reason: 'upstream-' + response.status });
     const result = await response.json();
-    if (!response.ok || (result.success !== true && result.success !== 'true') ||
-        /activat|confirm your email/i.test(result.message || '')) {
-      return res.status(502).json({ sent: false });
-    }
+    if (/activat|confirm your email/i.test(result.message || ''))
+      return res.status(502).json({ sent: false, reason: 'unconfirmed' });
+    if (result.success !== true && result.success !== 'true')
+      return res.status(502).json({ sent: false, reason: 'rejected' });
     return res.status(200).json({ sent: true });
   } catch (error) {
-    return res.status(error.name === 'TimeoutError' ? 504 : 502).json({ sent: false });
+    if (error.name === 'TimeoutError') return res.status(504).json({ sent: false, reason: 'timeout' });
+    return res.status(502).json({ sent: false, reason: error.name === 'SyntaxError' ? 'invalid-response' : 'connection' });
   }
 };
