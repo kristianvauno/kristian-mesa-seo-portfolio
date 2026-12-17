@@ -282,7 +282,7 @@ dd{font:680 clamp(1.9rem,3.4vw,3.3rem)/1.2 var(--display);color:#bdceff;letter-s
   .projects[data-view=mobile] .shot{aspect-ratio:.85;--zoom:1.14}
 }
 .project-name{font-size:1.33rem;margin:23px 0 8px;gap:6px}
-.project-name h3{font-size:clamp(1.45rem,2.2vw,1.9rem)}
+.project-name h3{font-size:clamp(1.45rem,2.2vw,1.9rem);text-wrap:balance}
 .projects p{font-size:.93rem}
 /* Services and experience */
 .service-layout,.about-layout,.contact-layout{display:grid;grid-template-columns:2fr 2.6fr;gap:7%}
