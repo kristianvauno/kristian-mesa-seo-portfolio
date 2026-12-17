@@ -25,8 +25,8 @@
   <link rel="icon" type="image/svg+xml" href="assets/monogram.svg">
   <link rel="preload" href="assets/fonts/syne.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=mesa-5">
-  <script src="app.js?v=mesa-5" defer></script>
+  <link rel="stylesheet" href="styles.css?v=mesa-6">
+  <script src="app.js?v=mesa-6" defer></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -397,16 +397,17 @@
           <h2>Tell me about<br><em>your project.</em></h2>
           <p>Share your service area, your goals and a link to your site or Google listing. I’ll reply by email with a suggested next step.</p>
           <address>
-            <a href="mailto:Kristian.vauno@gmail.com"><svg aria-hidden="true"><use href="#mail"/></svg>Kristian.vauno@gmail.com</a>
+            <a href="mailto:Kristianmesa89@gmail.com"><svg aria-hidden="true"><use href="#mail"/></svg>Kristianmesa89@gmail.com</a>
             <a href="tel:+639632634962"><svg aria-hidden="true"><use href="#phone"/></svg>+63 963 263 4962</a>
           </address>
         </div>
-        <form class="form" action="https://formsubmit.co/Kristian.vauno@gmail.com" method="POST">
+        <form class="form" action="https://formsubmit.co/Kristianmesa89@gmail.com" method="POST">
           <input type="hidden" name="_subject" value="New inquiry from Kristian Mesa portfolio">
           <input type="hidden" name="_captcha" value="false">
           <input type="hidden" name="_template" value="table">
-          <label>Name<input name="name" required autocomplete="name" placeholder="Your name"></label>
-          <label>Email<input name="email" type="email" required autocomplete="email" placeholder="you@company.com"></label>
+          <input name="_honey" type="text" hidden tabindex="-1" autocomplete="off">
+          <label>Name<input name="name" required maxlength="100" autocomplete="name" placeholder="Your name"></label>
+          <label>Email<input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@company.com"></label>
           <label>What do you need?
             <select name="subject" required>
               <option value="" disabled selected>Choose a service</option>
@@ -417,8 +418,9 @@
               <option>Something else</option>
             </select>
           </label>
-          <label>Message<textarea name="message" rows="4" required placeholder="What do you offer, and where do you work?"></textarea></label>
-          <button class="btn primary" type="submit">Send my inquiry <svg aria-hidden="true"><use href="#ne"/></svg></button>
+          <label>Message<textarea name="message" rows="4" required maxlength="5000" placeholder="What do you offer, and where do you work?"></textarea></label>
+          <button class="btn primary" type="submit"><span>Send my inquiry</span> <svg aria-hidden="true"><use href="#ne"/></svg></button>
+          <p class="form-status" role="status" aria-live="polite" aria-atomic="true"></p>
         </form>
       </div>
     </section>

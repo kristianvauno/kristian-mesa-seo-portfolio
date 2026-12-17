@@ -90,7 +90,52 @@ report.addEventListener('click', event => {
 
 report.querySelector('a[href="#contact"]').addEventListener('click', () => report.close());
 
-// Carry the visitor’s choice into the form without changing anything on submit.
+// Keep the native FormSubmit action for visitors without JavaScript.
+const inquiryForm = document.querySelector('.form');
+const submitButton = inquiryForm.querySelector('button');
+const buttonLabel = submitButton.querySelector('span');
+const inquiryStatus = inquiryForm.querySelector('.form-status');
+
+inquiryForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (submitButton.disabled) return;
+  const fields = Object.fromEntries(new FormData(inquiryForm));
+  const controls = inquiryForm.querySelectorAll('label input, select, textarea, button');
+  controls.forEach(control => { control.disabled = true; });
+  buttonLabel.textContent = 'Sending…';
+  inquiryStatus.removeAttribute('data-error');
+  inquiryStatus.textContent = '';
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 32000);
+  try {
+    const response = await fetch('/api/inquiry', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(fields),
+      signal: controller.signal
+    });
+    if (response.status === 422) {
+      inquiryStatus.setAttribute('data-error', '');
+      inquiryStatus.textContent = 'Check your name, email address, service and message, then try again.';
+      return;
+    }
+    if (!response.ok || (await response.json()).sent !== true) throw new Error('Unconfirmed inquiry');
+    inquiryForm.reset();
+    inquiryStatus.textContent = 'Thanks! Your inquiry was sent. I’ll reply by email.';
+  } catch {
+    inquiryStatus.setAttribute('data-error', '');
+    const link = document.createElement('a');
+    link.href = document.querySelector('#contact a[href^="mailto:"]').href;
+    link.textContent = 'email me directly';
+    inquiryStatus.replaceChildren('I couldn’t confirm your inquiry was sent. Your message is still here. Please try again or ', link, '.');
+  } finally {
+    clearTimeout(timer);
+    controls.forEach(control => { control.disabled = false; });
+    buttonLabel.textContent = 'Send my inquiry';
+  }
+});
+
+// Carry the visitor’s choice into the form.
 const service = document.querySelector('.form [name="subject"]');
 document.querySelectorAll('[data-service]').forEach(link => {
   link.addEventListener('click', () => { service.value = link.dataset.service; });

@@ -756,6 +756,11 @@ summary{padding-right:5px}
 .form{background:linear-gradient(140deg,#1e1a33f5,#111020f5);box-shadow:0 18px 65px #0404164d;border-radius:24px;border:1px solid #c7afff45;padding:clamp(22px,2.6vw,38px)}
 .form :is(input,textarea,select){background:#0b091888;border-color:#cec1ff47}
 .form .btn{width:100%}
+.form .btn:disabled{cursor:wait;opacity:.78;transform:none}
+.form-status{grid-column:1/-1;font-size:.94rem;line-height:1.55;color:#a9f5d6}
+.form-status:empty{display:none}
+.form-status[data-error]{color:#ffc8bc}
+.form-status a{text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 address svg{color:#d5c7ff}
 .client-preview{display:flex;align-items:center;gap:16px;margin-top:20px;border-radius:14px;padding:10px;border:1px solid #ffffff2b;background:#ffffff08}
 .client-preview img{width:min(36%,220px);height:auto;border-radius:8px;margin:0;cursor:inherit}
